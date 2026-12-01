@@ -30,7 +30,7 @@ const PERSONAGGI = [
 ];
 
 const GIORNI = [
-  { giorno: 1,  titolo: "Si comincia!",        messaggio: "24 giorni, 24 sorprese. Ogni mattina apri una casella: oggi ti dico solo che sei la cosa più bella che mi sia capitata.", foto: "" },
+  { giorno: 1,  titolo: "Si comincia!",        messaggio: "24 giorni, 24 sorpresine per arrivare a Natale. Iniziano con un grosso bacino. Ci vediamo domaniiiii", foto: "" },
   { giorno: 2,  titolo: "Buongiorno",          messaggio: "Buon 2 dicembre! Oggi sorridi, che quando lo fai migliori la giornata a tutti (soprattutto a me).", foto: "" },
   { giorno: 3,  titolo: "Un ricordo",          messaggio: "Ti ricordi la prima volta che ci siamo visti? Io sì, ogni dettaglio.", foto: "" },
   { giorno: 4,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: una colazione a letto preparata da me. Da riscattare quando vuoi.", foto: "" },
