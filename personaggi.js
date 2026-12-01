@@ -2,7 +2,7 @@
 const DISEGNI = {
 
 // ---------- POLLA: torello nero, corna e zoccoli dorati, occhioni ----------
-toro: `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+toro: `<svg viewBox="0 -16 120 146" xmlns="http://www.w3.org/2000/svg">
   <ellipse cx="60" cy="124" rx="30" ry="4" fill="#000" opacity=".18"/>
   <path d="M38 34 C26 30 22 16 30 6 C32 18 40 24 48 26 Z" fill="#e8c56a" stroke="#b8923a" stroke-width="1.5"/>
   <path d="M82 34 C94 30 98 16 90 6 C88 18 80 24 72 26 Z" fill="#e8c56a" stroke="#b8923a" stroke-width="1.5"/>
@@ -24,10 +24,11 @@ toro: `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
   <ellipse cx="60" cy="72" rx="14" ry="12" fill="#efe6d8"/>
   <circle cx="54" cy="70" r="1.8" fill="#6b4a4a"/><circle cx="66" cy="70" r="1.8" fill="#6b4a4a"/>
   <path d="M55 77 q5 4 10 0" stroke="#6b4a4a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <g class="cappello" transform="translate(36,-9) rotate(-8 30 40) scale(.8)"><path d="M8 40 Q20 4 46 6 Q56 8 54 22 Q46 14 38 18 Q44 30 50 40 Z" fill="#c8323c"/><path d="M14 34 Q22 12 40 10" stroke="#e0505a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="35" width="50" height="12" rx="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/><circle cx="54" cy="22" r="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/></g>
 </svg>`,
 
 // ---------- MC CHICKEN: draghetto azzurro, pancia bianca, alette ----------
-drago: `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+drago: `<svg viewBox="0 -20 120 150" xmlns="http://www.w3.org/2000/svg">
   <ellipse cx="60" cy="124" rx="30" ry="4" fill="#000" opacity=".18"/>
   <path d="M84 68 C104 56 112 70 106 84 C100 80 94 84 92 90 C88 84 84 82 80 84 Z" fill="#7cc3e3" stroke="#4fa3c9" stroke-width="1.5"/>
   <path d="M92 70 l6 12 M100 70 l2 10" stroke="#4fa3c9" stroke-width="1.5" stroke-linecap="round"/>
@@ -48,6 +49,7 @@ drago: `<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
   <path d="M57 52 q3 -3 6 0 q-3 4 -6 0z" fill="#7a4b2a"/>
   <path d="M48 62 q12 8 24 0" stroke="#3d86aa" stroke-width="2" fill="none" stroke-linecap="round"/>
   <circle cx="40" cy="58" r="4" fill="#ff9fb4" opacity=".45"/><circle cx="80" cy="58" r="4" fill="#ff9fb4" opacity=".45"/>
+  <g class="cappello" transform="translate(34,-14) rotate(-6 30 40) scale(.85)"><path d="M8 40 Q20 4 46 6 Q56 8 54 22 Q46 14 38 18 Q44 30 50 40 Z" fill="#c8323c"/><path d="M14 34 Q22 12 40 10" stroke="#e0505a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="35" width="50" height="12" rx="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/><circle cx="54" cy="22" r="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/></g>
 </svg>`,
 
 // ---------- SHAKE SHACK: squaletto grigio, pancia bianca, occhio ambra ----------
@@ -66,10 +68,11 @@ squalo: `<svg viewBox="0 0 150 100" xmlns="http://www.w3.org/2000/svg">
   <path d="M104 62 Q120 70 138 60 Q122 64 104 62 Z" fill="#e9a3a0"/>
   <path d="M108 63 l3 5 l3 -4 l3 5 l3 -5 l3 5 l3 -5 l3 4 l3 -5" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
   <circle cx="110" cy="54" r="3.5" fill="#ff9fb4" opacity=".35"/>
+  <g class="cappello" transform="translate(98,9) rotate(14 30 40) scale(.6)"><path d="M8 40 Q20 4 46 6 Q56 8 54 22 Q46 14 38 18 Q44 30 50 40 Z" fill="#c8323c"/><path d="M14 34 Q22 12 40 10" stroke="#e0505a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="35" width="50" height="12" rx="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/><circle cx="54" cy="22" r="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/></g>
 </svg>`,
 
 // ---------- POLPETTA: gattina bianca a "pagnotta", macchie marroni e nere ----------
-gatto: `<svg viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg">
+gatto: `<svg viewBox="0 -10 150 120" xmlns="http://www.w3.org/2000/svg">
   <ellipse cx="78" cy="104" rx="56" ry="4" fill="#000" opacity=".15"/>
   <path d="M120 44 Q128 22 124 10 Q134 14 132 30 Q130 42 124 50 Z" fill="#d68a3c"/>
   <path d="M30 34 L36 10 L54 26 Z" fill="#c98a48"/>
@@ -87,6 +90,7 @@ gatto: `<svg viewBox="0 0 150 110" xmlns="http://www.w3.org/2000/svg">
   <path d="M42 68 q4 5 7 0 q3 5 7 0" stroke="#1f1f24" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   <path d="M86 64 l14 -3 M86 70 l14 1" stroke="#1f1f24" stroke-width="1.5" stroke-linecap="round"/>
   <circle cx="30" cy="72" r="5" fill="#ff9fb4" opacity=".4"/>
+  <g class="cappello" transform="translate(36,-8) rotate(-8 30 40) scale(.8)"><path d="M8 40 Q20 4 46 6 Q56 8 54 22 Q46 14 38 18 Q44 30 50 40 Z" fill="#c8323c"/><path d="M14 34 Q22 12 40 10" stroke="#e0505a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="4" y="35" width="50" height="12" rx="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/><circle cx="54" cy="22" r="6" fill="#fff7ea" stroke="#e6dccb" stroke-width="1"/></g>
 </svg>`,
 };
 
