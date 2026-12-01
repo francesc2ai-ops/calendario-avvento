@@ -106,6 +106,13 @@
   .proiettile.palla{background:conic-gradient(#c8323c 0 25%,#fff7ea 0 50%,#2d6fb8 0 75%,#f2c46d 0);box-shadow:0 3px 5px rgba(0,0,0,.4)}
   .proiettile.neve{background:radial-gradient(circle at 35% 35%,#fff,#dfe8f5);box-shadow:0 0 6px rgba(255,255,255,.7)}
   main{padding-top:4px;padding-bottom:0}
+  /* grande nevicata da spazzare */
+  .copertura{position:absolute;left:-10px;right:-10px;top:-30px;bottom:-14px;width:calc(100% + 20px);height:calc(100% + 44px);
+    z-index:3;touch-action:none;cursor:grab;transition:opacity 1.2s, transform 1.2s}
+  .copertura.via{opacity:0;transform:translateY(30px);pointer-events:none}
+  .sbuffo{position:absolute;width:8px;height:8px;border-radius:50%;background:#fff;pointer-events:none;z-index:4;
+    box-shadow:0 0 3px rgba(120,150,190,.5);animation:sbuffo .7s ease-out forwards}
+  @keyframes sbuffo{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
   /* paesaggio */
   header{overflow:visible}
   .villaggio{position:relative;z-index:1;height:170px;margin-top:-6px}
@@ -159,6 +166,7 @@
 <div class="prato">
 <main><div class="scena">
   <div class="griglia" id="griglia"></div>
+  <canvas class="copertura" id="copertura" hidden></canvas>
   <div class="campo" id="campo"></div>
 </div></main>
 <div class="decori" id="decori"></div>
@@ -484,12 +492,99 @@
     clearTimeout(tId); tId = setTimeout(()=>el.classList.remove('vis'),2800);
   }
 
+  // ---- grande nevicata: neve da spazzare col dito ----
+  const oggiChiave = oggi.anno + '-' + oggi.mese + '-' + oggi.giorno;
+  let nevicata = typeof GIORNI_NEVICATA !== 'undefined' && oggi.mese === 12 && GIORNI_NEVICATA.includes(oggi.giorno);
+  try { if (localStorage.getItem('avvento-spazzato-' + oggiChiave)) nevicata = false; } catch(e){}
+  if (typeof NEVICATA_FORZATA !== 'undefined') nevicata = NEVICATA_FORZATA;
+  const cop = document.getElementById('copertura');
+  if (nevicata){
+    cop.hidden = false;
+    const scena = cop.parentElement, cx = cop.getContext('2d');
+    let dpr = Math.min(2, devicePixelRatio || 1), cw = 0, ch = 0, toccato = false, finito = false;
+    function disegnaNeve(){
+      const r = cop.getBoundingClientRect(); cw = r.width; ch = r.height;
+      cop.width = cw*dpr; cop.height = ch*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+      cx.globalCompositeOperation = 'source-over';
+      const gr = cx.createLinearGradient(0,0,0,ch); gr.addColorStop(0,'#ffffff'); gr.addColorStop(1,'#e3ecf7');
+      // bordo superiore a cumuli
+      cx.fillStyle = gr; cx.beginPath(); cx.moveTo(0,ch); cx.lineTo(0,26);
+      for (let x=0; x<=cw; x+=40) cx.quadraticCurveTo(x+20, 6 + Math.random()*14, x+40, 22 + Math.random()*8);
+      cx.lineTo(cw,ch); cx.closePath(); cx.fill();
+      // cumuli e ombre per dare volume
+      for (let i=0;i<Math.round(cw*ch/4000);i++){
+        const x=Math.random()*cw, y=30+Math.random()*(ch-30), rr=20+Math.random()*40;
+        cx.save(); cx.translate(x,y); cx.scale(1.9,1);
+        const g2=cx.createRadialGradient(0,-rr*.35,rr*.15,0,0,rr);
+        g2.addColorStop(0,'rgba(255,255,255,.9)'); g2.addColorStop(.6,'rgba(244,248,253,.35)'); g2.addColorStop(1,'rgba(225,235,247,0)');
+        cx.fillStyle=g2; cx.beginPath(); cx.arc(0,0,rr,0,Math.PI*2); cx.fill(); cx.restore();
+      }
+      // brillantini
+      for (let i=0;i<Math.round(cw*ch/900);i++){
+        cx.fillStyle = Math.random()<.5 ? 'rgba(160,190,225,.55)' : 'rgba(255,255,255,1)';
+        cx.fillRect(Math.random()*cw, 30+Math.random()*(ch-30), 1.6, 1.6);
+      }
+      // scritta
+      cx.textAlign='center'; cx.fillStyle='#6f8db5';
+      cx.font = '700 ' + Math.round(Math.min(40, cw/9)) + 'px "Dancing Script", cursive';
+      const ty = Math.min(ch*0.3, 260);
+      cx.fillText('Stanotte ha nevicato!', cw/2, ty);
+      cx.font = '600 ' + Math.round(Math.min(18, cw/22)) + 'px Nunito, sans-serif';
+      cx.fillText('Spazza via la neve col dito ❄️👆', cw/2, ty + 34);
+      cx.fillText('per arrivare alle caselle', cw/2, ty + 58);
+    }
+    disegnaNeve();
+    document.fonts && document.fonts.ready.then(()=>{ if (!toccato) disegnaNeve(); });
+    addEventListener('resize',()=>{ const r=cop.getBoundingClientRect(); if (!toccato && Math.abs(r.width-cw)>4) disegnaNeve(); });
+
+    let giu = false, ultimoP = null, ultimoControllo = 0;
+    const R = 30;
+    function pos(e){ const r=cop.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+    function spazza(a,b){
+      cx.globalCompositeOperation = 'destination-out';
+      const d = Math.hypot(b.x-a.x,b.y-a.y), passi = Math.max(1, Math.ceil(d/6));
+      for (let i=0;i<=passi;i++){
+        const x=a.x+(b.x-a.x)*i/passi, y=a.y+(b.y-a.y)*i/passi;
+        const g3=cx.createRadialGradient(x,y,R*.35,x,y,R);
+        g3.addColorStop(0,'rgba(0,0,0,1)'); g3.addColorStop(1,'rgba(0,0,0,0)');
+        cx.fillStyle=g3; cx.beginPath(); cx.arc(x,y,R,0,Math.PI*2); cx.fill();
+      }
+      if (Math.random()<.5) sbuffo(b.x,b.y, b.x-a.x, b.y-a.y);
+    }
+    function sbuffo(x,y,vx,vy){
+      const s=document.createElement('span'); s.className='sbuffo';
+      const r=cop.getBoundingClientRect(), rs=scena.getBoundingClientRect();
+      s.style.left=(x + r.left - rs.left)+'px'; s.style.top=(y + r.top - rs.top)+'px';
+      s.style.setProperty('--dx',(vx*2 + Math.random()*30-15)+'px'); s.style.setProperty('--dy',(vy*2 - 10 - Math.random()*20)+'px');
+      scena.appendChild(s); setTimeout(()=>s.remove(),750);
+    }
+    function quantoPulito(){
+      const d = cx.getImageData(0,0,cop.width,cop.height).data; let vuoti=0, tot=0;
+      for (let i=3; i<d.length; i+=4*37){ tot++; if (d[i] < 60) vuoti++; }
+      return vuoti/tot;
+    }
+    function fine(){
+      if (finito) return; finito = true;
+      cop.classList.add('via'); setTimeout(()=>cop.remove(),1300);
+      try { localStorage.setItem('avvento-spazzato-' + oggiChiave, '1'); } catch(e){}
+      coriandoli();
+      setTimeout(()=>mostraToast('Brava Polla! Neve spazzata ✨ Ora apri la casella di oggi'),400);
+    }
+    cop.addEventListener('pointerdown',e=>{ giu=true; toccato=true; ultimoP=pos(e); spazza(ultimoP,ultimoP); try{cop.setPointerCapture(e.pointerId)}catch(_){}; e.preventDefault(); });
+    cop.addEventListener('pointermove',e=>{
+      if (!giu) return; const p=pos(e); spazza(ultimoP,p); ultimoP=p;
+      const ora=performance.now();
+      if (ora-ultimoControllo>350){ ultimoControllo=ora; if (quantoPulito()>0.62) fine(); }
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(t=>cop.addEventListener(t,()=>{ giu=false; if (!finito && quantoPulito()>0.62) fine(); }));
+  }
+
   // ---- neve + coriandoli ----
   const cv = document.getElementById('neve'), ctx = cv.getContext('2d');
   let W,H,fiocchi=[],festa=[];
   function dim(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
   addEventListener('resize',dim); dim();
-  for(let i=0;i<70;i++) fiocchi.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2});
+  for(let i=0;i<(nevicata?180:70);i++) fiocchi.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*(nevicata?3.5:2.5)+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2});
   function coriandoli(){
     const col=['#f2c46d','#c8323c','#3a8a65','#fff7ea','#ff8fa3'];
     for(let i=0;i<90;i++) festa.push({x:W/2,y:H/2,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,

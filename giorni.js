@@ -13,6 +13,10 @@ const MODALITA_PROVA = false;
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
 const GIORNI_PRONTI = 3;
 
+// Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
+// e bisogna spazzarla via col dito prima di poter aprire le caselle.
+const GIORNI_NEVICATA = [2];
+
 // I personaggi: ogni giorno uno di loro porta il messaggio.
 // Cambia pure i nomi e le frasi che dicono quando li tocchi.
 const PERSONAGGI = [
