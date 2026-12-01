@@ -90,7 +90,7 @@
 </header>
 
 <main><div class="griglia" id="griglia"></div></main>
-<footer>Fatto con ❤️ per te</footer>
+<footer>Fatto con 💖 per te</footer>
 
 <div class="sfondo" id="sfondo">
   <div class="biglietto" role="dialog" aria-modal="true">
@@ -127,7 +127,7 @@
   try { aperte = JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch(e){}
   function salva(){ try { localStorage.setItem(CHIAVE, JSON.stringify(aperte)); } catch(e){} }
 
-  document.getElementById('titolo').textContent = 'Per ' + NOME + ' ❤️';
+  document.getElementById('titolo').textContent = 'Per ' + NOME + ' 💖';
 
   // ---- countdown ----
   const cd = document.getElementById('countdown');
