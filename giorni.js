@@ -6,7 +6,7 @@
 //        (es. "foto/mare.jpg"), oppure lascia "" per nessuna foto
 // MODALITA_PROVA: metti true per aprire tutte le caselle e controllare i testi
 
-const NOME = "Amore";
+const NOME = "Polla";
 const MODALITA_PROVA = false;
 
 const GIORNI = [
