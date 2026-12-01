@@ -128,6 +128,12 @@
   .dentro svg{width:80%;height:80%}
   .portatore{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-weight:600;color:#6b5a60;font-size:.95rem}
   .amico-disegno{width:96px;display:block}.amico-disegno svg{width:100%;height:auto;display:block}
+  .babbo{border-color:#c8323c}
+  .faccia-babbo{width:150px;margin:-10px auto 0;animation:arrabbiato .5s ease-in-out 2}
+  .faccia-babbo svg{width:100%;display:block}
+  @keyframes arrabbiato{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+  .vapore{animation:vapore 1s ease-in-out infinite}
+  @keyframes vapore{50%{opacity:.3;transform:translateY(-4px)}}
   footer{position:relative;z-index:1;text-align:center;opacity:.6;font-size:.85rem;padding-bottom:24px}
 </style>
 </head>
@@ -159,6 +165,27 @@
     <p id="bTesto"></p>
     <img id="bFoto" alt="" hidden>
     <button class="chiudi" id="chiudi">Chiudi</button>
+  </div>
+</div>
+<div class="sfondo" id="sfondoBabbo">
+  <div class="biglietto babbo" role="dialog" aria-modal="true">
+    <div class="faccia-babbo"><svg viewBox="0 0 160 170" xmlns="http://www.w3.org/2000/svg">
+  <g class="vapore"><circle cx="22" cy="58" r="8" fill="#c9ced6" opacity=".8"/><circle cx="12" cy="44" r="6" fill="#c9ced6" opacity=".6"/><circle cx="138" cy="58" r="8" fill="#c9ced6" opacity=".8"/><circle cx="148" cy="44" r="6" fill="#c9ced6" opacity=".6"/></g>
+  <path d="M34 62 Q50 8 104 16 Q132 20 138 50 Q126 40 116 44 Q120 54 126 62 Z" fill="#c8323c"/>
+  <circle cx="138" cy="50" r="10" fill="#fff"/>
+  <path d="M30 120 Q28 160 80 166 Q132 160 130 120 Q122 100 80 102 Q38 100 30 120 Z" fill="#fff"/>
+  <circle cx="80" cy="88" r="40" fill="#f6c9a8"/>
+  <rect x="28" y="56" width="104" height="18" rx="9" fill="#fff"/>
+  <path d="M50 80 L70 88 M110 80 L90 88" stroke="#6b4a3a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="64" cy="94" r="4.5" fill="#2b2230"/><circle cx="96" cy="94" r="4.5" fill="#2b2230"/>
+  <circle cx="54" cy="106" r="7" fill="#ff7b7b" opacity=".55"/><circle cx="106" cy="106" r="7" fill="#ff7b7b" opacity=".55"/>
+  <circle cx="80" cy="104" r="7" fill="#f2a58a"/>
+  <path d="M46 112 Q62 104 80 114 Q98 104 114 112 Q104 132 80 128 Q56 132 46 112 Z" fill="#fff"/>
+  <path d="M68 124 Q80 116 92 124" stroke="#9e1f2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg></div>
+    <h2>Ehi, Polla!</h2>
+    <p>Non fare la bimba cattiva! 😠<br>Le sorprese si aprono solo il giorno giusto: aspetta con pazienza, o quest'anno niente regali… 🎅</p>
+    <button class="chiudi" id="chiudiBabbo">Va bene, aspetto 🙏</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -401,9 +428,14 @@
 
   // ---- apertura ----
   const sfondo = document.getElementById('sfondo');
+  const babbo = document.getElementById('sfondoBabbo'), tentativi = {};
+  document.getElementById('chiudiBabbo').onclick = ()=>babbo.classList.remove('vis');
+  babbo.addEventListener('click',e=>{ if(e.target===babbo) babbo.classList.remove('vis'); });
   function apri(n,b){
     if (!sbloccato(n)){
       b.classList.remove('trema'); void b.offsetWidth; b.classList.add('trema');
+      tentativi[n] = (tentativi[n]||0) + 1;
+      if (tentativi[n] > 2){ tentativi[n] = 0; babbo.classList.add('vis'); return; }
       mostraToast(oggi.mese === 12
         ? 'Pazienza! Si apre il ' + n + ' dicembre 😉'
         : 'Ancora un po\' di pazienza… 🎄');
