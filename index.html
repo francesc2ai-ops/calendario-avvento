@@ -80,8 +80,8 @@
   /* personaggi in giro */
   header{position:relative}
   .pg{position:absolute;z-index:3;background:none;border:none;padding:0;cursor:pointer;
-      filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));animation:dondola 3s ease-in-out infinite}
-  .pg img{width:100%;display:block;pointer-events:none}
+      filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:dondola 3s ease-in-out infinite}
+  .pg svg{width:100%;height:auto;display:block;pointer-events:none}
   .pg .fumetto{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.6);opacity:0;
       background:var(--panna);color:var(--testo);font-size:.8rem;font-weight:700;line-height:1.3;
       padding:8px 10px;border-radius:12px;width:150px;text-align:center;pointer-events:none;
@@ -103,9 +103,9 @@
   @media (min-width:620px){header{padding-left:16px;padding-right:16px}}
   main{padding-top:64px}
   footer{padding-top:96px}
-  .dentro img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  .dentro svg{width:80%;height:80%}
   .portatore{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-weight:600;color:#6b5a60;font-size:.95rem}
-  .portatore img{width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+  .amico-disegno{width:96px;display:block}.amico-disegno svg{width:100%;height:auto;display:block}
   footer{position:relative;z-index:1;text-align:center;opacity:.6;font-size:.85rem;padding-bottom:24px}
 </style>
 </head>
@@ -131,7 +131,7 @@
   <div class="biglietto" role="dialog" aria-modal="true">
     <div class="data" id="bData"></div>
     <h2 id="bTitolo"></h2>
-    <div class="portatore"><img id="bAmico" alt=""><span id="bAmicoTesto"></span></div>
+    <div class="portatore"><span id="bAmico" class="amico-disegno"></span><span id="bAmicoTesto"></span></div>
     <p id="bTesto"></p>
     <img id="bFoto" alt="" hidden>
     <button class="chiudi" id="chiudi">Chiudi</button>
@@ -139,6 +139,7 @@
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="personaggi.js"></script>
 <script src="giorni.js"></script>
 <script>
 (function(){
@@ -182,7 +183,7 @@
   document.querySelectorAll('.pg').forEach(b=>{
     const p = PERSONAGGI[+b.dataset.i];
     b.setAttribute('aria-label',p.nome);
-    b.innerHTML = '<img src="'+p.foto+'" alt=""><span class="fumetto"><b>'+p.nome+'</b>'+p.frase+'</span>';
+    b.innerHTML = DISEGNI[p.disegno] + '<span class="fumetto"><b>'+p.nome+'</b>'+p.frase+'</span>';
     let t;
     b.addEventListener('click',()=>{
       document.querySelectorAll('.pg.parla').forEach(x=>{ if(x!==b) x.classList.remove('parla'); });
@@ -204,7 +205,7 @@
     if (oggi.mese === 12 && oggi.giorno === n && !aperte.includes(n)) b.classList.add('oggi');
     b.setAttribute('aria-label','Giorno ' + n);
     b.innerHTML =
-      '<div class="dentro"><img src="' + PERSONAGGI[(n-1) % PERSONAGGI.length].foto + '" alt=""></div>' +
+      '<div class="dentro">' + DISEGNI[PERSONAGGI[(n-1) % PERSONAGGI.length].disegno] + '</div>' +
       '<div class="anta"><span class="numero">' + n + '</span>' +
       (sbloccato(n) ? '' : '<span class="lucchetto">🔒</span>') + '</div>';
     b.addEventListener('click',()=>apri(n,b));
@@ -232,7 +233,7 @@
     document.getElementById('bTitolo').textContent = d.titolo;
     document.getElementById('bTesto').textContent = d.messaggio;
     const amico = PERSONAGGI[(n-1) % PERSONAGGI.length];
-    document.getElementById('bAmico').src = amico.foto;
+    document.getElementById('bAmico').innerHTML = DISEGNI[amico.disegno];
     document.getElementById('bAmicoTesto').textContent = 'Oggi te lo porta ' + amico.nome;
     const img = document.getElementById('bFoto');
     if (d.foto){ img.src = d.foto; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
