@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<title>Calendario dell'Avvento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --notte:#0f1b33; --notte2:#1b2c4f; --rosso:#c8323c; --rosso2:#9e1f2a;
+    --verde:#2f6b4f; --oro:#f2c46d; --panna:#fff7ea; --testo:#2b2230;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    font-family:'Nunito',system-ui,sans-serif;
+    background:radial-gradient(ellipse at top,var(--notte2),var(--notte) 70%);
+    color:var(--panna);min-height:100vh;overflow-x:hidden;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  #neve{position:fixed;inset:0;pointer-events:none;z-index:0}
+  header{position:relative;z-index:1;text-align:center;padding:28px 16px 10px}
+  h1{font-family:'Dancing Script',cursive;font-size:clamp(2.3rem,9vw,3.6rem);color:var(--oro);
+     text-shadow:0 2px 12px rgba(242,196,109,.35);line-height:1.1}
+  .sotto{opacity:.85;margin-top:6px;font-size:1rem}
+  .countdown{display:inline-block;margin-top:14px;background:rgba(255,255,255,.08);
+     border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:7px 16px;font-weight:600;font-size:.95rem}
+  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px 14px 40px}
+  .griglia{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (min-width:620px){.griglia{grid-template-columns:repeat(6,1fr)}}
+  .casella{position:relative;aspect-ratio:1/1.1;perspective:700px;cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+  .casella.grande{grid-column:span 2;aspect-ratio:2.1/1.1}
+  .anta,.dentro{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .dentro{background:var(--panna);color:var(--rosso);font-size:1.8rem;box-shadow:inset 0 0 0 3px var(--oro)}
+  .anta{
+    transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.3,1);
+    backface-visibility:hidden;flex-direction:column;
+    box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.12);
+  }
+  .anta::before,.anta::after{content:"";position:absolute;background:var(--oro);opacity:.9}
+  .anta::before{left:50%;top:0;bottom:0;width:6px;transform:translateX(-50%)}
+  .anta::after{top:50%;left:0;right:0;height:6px;transform:translateY(-50%)}
+  .c0 .anta{background:linear-gradient(145deg,var(--rosso),var(--rosso2))}
+  .c1 .anta{background:linear-gradient(145deg,#3a8a65,var(--verde))}
+  .c2 .anta{background:linear-gradient(145deg,#2d4c86,#1f3563)}
+  .numero{position:relative;z-index:2;font-family:'Dancing Script',cursive;font-weight:700;
+    font-size:clamp(1.7rem,7vw,2.3rem);background:var(--panna);color:var(--testo);
+    width:2.2em;height:2.2em;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.3)}
+  .lucchetto{position:absolute;bottom:6px;right:8px;font-size:.8rem;z-index:2;opacity:.85}
+  .aperta .anta{transform:rotateY(-105deg)}
+  .oggi .anta{animation:pulsa 1.8s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{box-shadow:0 0 0 0 rgba(242,196,109,.7),0 6px 14px rgba(0,0,0,.35)}
+                   50%{box-shadow:0 0 0 7px rgba(242,196,109,0),0 6px 14px rgba(0,0,0,.35)}}
+  .trema{animation:trema .45s}
+  @keyframes trema{20%{transform:translateX(-5px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}
+                   60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,120px);
+    background:var(--panna);color:var(--testo);padding:12px 20px;border-radius:999px;font-weight:600;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform .35s;z-index:20;max-width:90vw;text-align:center}
+  .toast.vis{transform:translate(-50%,0)}
+  .sfondo{position:fixed;inset:0;background:rgba(5,10,25,.7);backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:20px;z-index:10;
+    opacity:0;pointer-events:none;transition:opacity .3s}
+  .sfondo.vis{opacity:1;pointer-events:auto}
+  .biglietto{background:var(--panna);color:var(--testo);border-radius:20px;max-width:420px;width:100%;
+    max-height:88vh;overflow:auto;padding:28px 24px 24px;text-align:center;position:relative;
+    transform:scale(.85) translateY(20px);transition:transform .4s cubic-bezier(.2,1.3,.4,1);
+    border:3px solid var(--oro)}
+  .sfondo.vis .biglietto{transform:none}
+  .biglietto .data{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--rosso);font-weight:800}
+  .biglietto h2{font-family:'Dancing Script',cursive;font-size:2.3rem;color:var(--rosso2);margin:4px 0 14px}
+  .biglietto p{font-size:1.1rem;line-height:1.55}
+  .biglietto img{width:100%;border-radius:12px;margin-top:16px;display:block}
+  .chiudi{margin-top:22px;background:var(--rosso);color:#fff;border:none;border-radius:999px;
+    padding:12px 28px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  footer{position:relative;z-index:1;text-align:center;opacity:.6;font-size:.85rem;padding-bottom:24px}
+</style>
+</head>
+<body>
+<canvas id="neve"></canvas>
+
+<header>
+  <h1 id="titolo">Calendario dell'Avvento</h1>
+  <p class="sotto">Una casella al giorno, fino a Natale ✨</p>
+  <div class="countdown" id="countdown"></div>
+</header>
+
+<main><div class="griglia" id="griglia"></div></main>
+<footer>Fatto con ❤️ per te</footer>
+
+<div class="sfondo" id="sfondo">
+  <div class="biglietto" role="dialog" aria-modal="true">
+    <div class="data" id="bData"></div>
+    <h2 id="bTitolo"></h2>
+    <p id="bTesto"></p>
+    <img id="bFoto" alt="" hidden>
+    <button class="chiudi" id="chiudi">Chiudi</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="giorni.js"></script>
+<script>
+(function(){
+  // ---- data di oggi a Roma ----
+  function oggiRoma(){
+    const p = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'})
+      .formatToParts(new Date());
+    const g = t => +p.find(x=>x.type===t).value;
+    return {anno:g('year'), mese:g('month'), giorno:g('day')};
+  }
+  const oggi = oggiRoma();
+  function sbloccato(n){
+    if (MODALITA_PROVA) return true;
+    if (oggi.mese === 12) return oggi.giorno >= n;
+    if (oggi.mese === 1) return true;          // a gennaio resta tutto aperto
+    return false;
+  }
+
+  // ---- memoria caselle aperte ----
+  const CHIAVE = 'avvento-aperte-' + (oggi.mese === 1 ? oggi.anno - 1 : oggi.anno);
+  let aperte = [];
+  try { aperte = JSON.parse(localStorage.getItem(CHIAVE)) || []; } catch(e){}
+  function salva(){ try { localStorage.setItem(CHIAVE, JSON.stringify(aperte)); } catch(e){} }
+
+  document.getElementById('titolo').textContent = 'Per ' + NOME + ' ❤️';
+
+  // ---- countdown ----
+  const cd = document.getElementById('countdown');
+  if (oggi.mese === 12 && oggi.giorno < 25){
+    const m = 25 - oggi.giorno;
+    cd.textContent = m === 1 ? '🎄 Domani è Natale!' : '🎄 Mancano ' + m + ' giorni a Natale';
+  } else if (oggi.mese === 12 && oggi.giorno === 25){
+    cd.textContent = '🎁 Buon Natale!';
+  } else if (oggi.mese === 1){
+    cd.textContent = '✨ Buone feste!';
+  } else {
+    cd.textContent = '⏳ Si comincia il 1° dicembre';
+  }
+
+  // ---- ordine sparso ma sempre uguale ----
+  const ordine = [7,15,1,22,11,4,18,9,24,13,3,20,6,16,10,2,21,12,5,19,14,8,23,17];
+  const grandi = new Set([24,12,1]);
+  const griglia = document.getElementById('griglia');
+
+  ordine.forEach((n,i)=>{
+    const b = document.createElement('button');
+    b.className = 'casella c' + (i % 3);
+    if (grandi.has(n)) b.classList.add('grande');
+    if (aperte.includes(n)) b.classList.add('aperta');
+    if (oggi.mese === 12 && oggi.giorno === n && !aperte.includes(n)) b.classList.add('oggi');
+    b.setAttribute('aria-label','Giorno ' + n);
+    b.innerHTML =
+      '<div class="dentro">' + (n === 24 ? '🎁' : ['⭐','❤️','🎄','❄️','🍪'][n % 5]) + '</div>' +
+      '<div class="anta"><span class="numero">' + n + '</span>' +
+      (sbloccato(n) ? '' : '<span class="lucchetto">🔒</span>') + '</div>';
+    b.addEventListener('click',()=>apri(n,b));
+    griglia.appendChild(b);
+  });
+
+  // ---- apertura ----
+  const sfondo = document.getElementById('sfondo');
+  function apri(n,b){
+    if (!sbloccato(n)){
+      b.classList.remove('trema'); void b.offsetWidth; b.classList.add('trema');
+      mostraToast(oggi.mese === 12
+        ? 'Pazienza! Si apre il ' + n + ' dicembre 😉'
+        : 'Ancora un po\' di pazienza… 🎄');
+      return;
+    }
+    const giaAperta = b.classList.contains('aperta');
+    b.classList.add('aperta'); b.classList.remove('oggi');
+    if (!aperte.includes(n)){ aperte.push(n); salva(); }
+    setTimeout(()=>mostraBiglietto(n), giaAperta ? 0 : 650);
+  }
+  function mostraBiglietto(n){
+    const d = GIORNI.find(x=>x.giorno===n) || {titolo:'',messaggio:'',foto:''};
+    document.getElementById('bData').textContent = n + ' dicembre';
+    document.getElementById('bTitolo').textContent = d.titolo;
+    document.getElementById('bTesto').textContent = d.messaggio;
+    const img = document.getElementById('bFoto');
+    if (d.foto){ img.src = d.foto; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
+    sfondo.classList.add('vis');
+    coriandoli();
+  }
+  document.getElementById('chiudi').onclick = ()=>sfondo.classList.remove('vis');
+  sfondo.addEventListener('click',e=>{ if(e.target===sfondo) sfondo.classList.remove('vis'); });
+
+  let tId;
+  function mostraToast(t){
+    const el = document.getElementById('toast');
+    el.textContent = t; el.classList.add('vis');
+    clearTimeout(tId); tId = setTimeout(()=>el.classList.remove('vis'),2200);
+  }
+
+  // ---- neve + coriandoli ----
+  const cv = document.getElementById('neve'), ctx = cv.getContext('2d');
+  let W,H,fiocchi=[],festa=[];
+  function dim(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
+  addEventListener('resize',dim); dim();
+  for(let i=0;i<70;i++) fiocchi.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2});
+  function coriandoli(){
+    const col=['#f2c46d','#c8323c','#3a8a65','#fff7ea','#ff8fa3'];
+    for(let i=0;i<90;i++) festa.push({x:W/2,y:H/2,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,
+      c:col[i%col.length],s:Math.random()*6+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,vita:120});
+  }
+  (function anima(){
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle='rgba(255,255,255,.8)';
+    fiocchi.forEach(f=>{
+      f.y+=f.v; f.o+=.01; f.x+=Math.sin(f.o)*.4;
+      if(f.y>H){f.y=-5;f.x=Math.random()*W}
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+    });
+    festa = festa.filter(p=>p.vita-->0);
+    festa.forEach(p=>{
+      p.vy+=.35; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore();
+    });
+    requestAnimationFrame(anima);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+// ===============================================
+//  PERSONALIZZA QUI IL CALENDARIO
+// ===============================================
+// nome:  come compare nel titolo
+// foto:  metti l'immagine nella cartella "foto" e scrivi il nome del file
+//        (es. "foto/mare.jpg"), oppure lascia "" per nessuna foto
+// MODALITA_PROVA: metti true per aprire tutte le caselle e controllare i testi
+
+const NOME = "Amore";
+const MODALITA_PROVA = false;
+
+const GIORNI = [
+  { giorno: 1,  titolo: "Si comincia!",        messaggio: "24 giorni, 24 sorprese. Ogni mattina apri una casella: oggi ti dico solo che sei la cosa più bella che mi sia capitata.", foto: "" },
+  { giorno: 2,  titolo: "Buongiorno",          messaggio: "Buon 2 dicembre! Oggi sorridi, che quando lo fai migliori la giornata a tutti (soprattutto a me).", foto: "" },
+  { giorno: 3,  titolo: "Un ricordo",          messaggio: "Ti ricordi la prima volta che ci siamo visti? Io sì, ogni dettaglio.", foto: "" },
+  { giorno: 4,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: una colazione a letto preparata da me. Da riscattare quando vuoi.", foto: "" },
+  { giorno: 5,  titolo: "Tre cose",            messaggio: "Tre cose che amo di te: come ridi, come mi guardi quando pensi che non me ne accorga, e come rendi casa qualsiasi posto.", foto: "" },
+  { giorno: 6,  titolo: "San Nicola",          messaggio: "Oggi è San Nicola: niente carbone per te, sei stata bravissima tutto l'anno.", foto: "" },
+  { giorno: 7,  titolo: "Una canzone",         messaggio: "Oggi ascolta la nostra canzone e pensami. Io lo sto già facendo.", foto: "" },
+  { giorno: 8,  titolo: "Si fa l'albero",      messaggio: "8 dicembre: giornata ufficiale dell'albero. Lucine, palline e cioccolata calda insieme?", foto: "" },
+  { giorno: 9,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: una serata film scelta da te, senza lamentele da parte mia (giuro).", foto: "" },
+  { giorno: 10, titolo: "Promemoria",          messaggio: "Promemoria del giorno: sei bellissima. Anche adesso, anche appena sveglia.", foto: "" },
+  { giorno: 11, titolo: "Un sogno",            messaggio: "Un posto dove vorrei portarti: chiudi gli occhi e immagina noi due lì. Prima o poi ci andiamo davvero.", foto: "" },
+  { giorno: 12, titolo: "Metà strada",         messaggio: "Siamo a metà! Mancano 12 giorni a Natale e io conto i minuti per passarlo con te.", foto: "" },
+  { giorno: 13, titolo: "Santa Lucia",         messaggio: "La notte più lunga che ci sia… ma con te anche le notti lunghe passano in un attimo.", foto: "" },
+  { giorno: 14, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un massaggio di 20 minuti (cronometrati, ma posso sforare).", foto: "" },
+  { giorno: 15, titolo: "Grazie",              messaggio: "Grazie per la pazienza, per gli abbracci e per esserci sempre. Non lo dico abbastanza.", foto: "" },
+  { giorno: 16, titolo: "Una foto",            messaggio: "Questa è una delle mie foto preferite di noi. Indovina perché.", foto: "" },
+  { giorno: 17, titolo: "Cena",                messaggio: "Stasera si mangia quello che vuoi tu. Scegli e io obbedisco.", foto: "" },
+  { giorno: 18, titolo: "Una promessa",        messaggio: "Prometto di scaldarti i piedi freddi sotto le coperte per tutto l'inverno. Sì, anche quelli gelati.", foto: "" },
+  { giorno: 19, titolo: "Buono",               messaggio: "🎟️ Buono valido per: una passeggiata ai mercatini di Natale con vin brûlé offerto da me.", foto: "" },
+  { giorno: 20, titolo: "Il futuro",           messaggio: "Non so tutto quello che ci aspetta, ma so che lo voglio vivere con te.", foto: "" },
+  { giorno: 21, titolo: "Solstizio",           messaggio: "Da oggi le giornate si allungano. Più luce, più tempo insieme.", foto: "" },
+  { giorno: 22, titolo: "Quasi",               messaggio: "Mancano 2 giorni alla Vigilia! Prepara il pigiama natalizio.", foto: "" },
+  { giorno: 23, titolo: "Domani…",             messaggio: "Domani è la Vigilia. Stasera però un abbraccio extra-lungo te lo meriti già.", foto: "" },
+  { giorno: 24, titolo: "Buona Vigilia ❤️",    messaggio: "Ce l'hai fatta! Ultima casella, ultimo messaggio: ti amo. Il regalo vero però è sotto l'albero…", foto: "" },
+];
