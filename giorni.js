@@ -15,7 +15,18 @@ const PERSONAGGI = [
   { nome: "Polla",       disegno: "toro",   frase: "Muuu! Oggi niente cornate, solo coccole." },
   { nome: "Mc Chicken",  disegno: "drago",  frase: "Sputo fuoco solo per scaldarti le mani!" },
   { nome: "Shake Shack", disegno: "squalo", frase: "Ho tanti denti, ma mordo solo i biscotti di Natale." },
-  { nome: "Polpetta",    disegno: "gatto",  frase: "Miao… apri la casella, dai!" },
+  { nome: "Polpetta",    disegno: "gatto",  frase: "Miao… apri la casella, dai!",
+    // Polpetta adora essere schiacciata: ogni tocco una frase diversa e un cuore 💖
+    frasi: [
+      "Ihihi, schiacciami ancora! 💖",
+      "Adoro le tue coccole, sono morbidissima!",
+      "Più mi schiacci più ti voglio bene 🥰",
+      "Squish! Ancora, ancora!",
+      "Sei la mia umana preferita, Polla!",
+      "Prrrr… faccio le fusa solo per te",
+      "Un altro? Mi fai sciogliere come la neve ❄️",
+      "Sono una polpetta felice quando ci sei tu 💕",
+    ] },
 ];
 
 const GIORNI = [

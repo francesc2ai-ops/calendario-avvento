@@ -94,6 +94,9 @@
   .effetto{position:absolute;font-size:18px;pointer-events:none;animation:vola 1.4s ease-out forwards}
   @keyframes vola{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}
      100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-60px) scale(1.2)}}
+  .proiettile{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:2000}
+  .proiettile.palla{background:conic-gradient(#c8323c 0 25%,#fff7ea 0 50%,#2d6fb8 0 75%,#f2c46d 0);box-shadow:0 3px 5px rgba(0,0,0,.4)}
+  .proiettile.neve{background:radial-gradient(circle at 35% 35%,#fff,#dfe8f5);box-shadow:0 0 6px rgba(255,255,255,.7)}
   main{padding-top:70px}
   footer{padding-top:100px}
   .dentro svg{width:80%;height:80%}
@@ -185,7 +188,14 @@
     b.addEventListener('click',e=>{
       e.stopPropagation();
       attori.forEach(x=>{ if(x!==a) x.el.classList.remove('parla'); });
-      b.classList.add('parla'); a.stato='fermo'; a.fino=performance.now()+3000; a.salto=1;
+      if (a.p.frasi){
+        a.tocchi = (a.tocchi||0) + 1;
+        b.querySelector('.fumetto').innerHTML = '<b>'+a.p.nome+'</b>' + a.p.frasi[(a.tocchi-1) % a.p.frasi.length];
+        a.schiaccia = 1;
+        effetto(a.x + a.w/2, a.y, ['💖'], 1);
+      } else a.salto = 1;
+      if (a.amico){ const c=a.amico; c.amico=null; if(c.stato!=='cammina') libera(c); a.amico=null; }
+      b.classList.add('parla'); a.stato='fermo'; a.fino=performance.now()+3000;
       clearTimeout(t); t = setTimeout(()=>b.classList.remove('parla'),3000);
     });
     return a;
@@ -194,8 +204,8 @@
   function meta(a){ const L=limiti(); a.tx = Math.random()*(L.w - a.w); a.ty = Math.random()*(L.h - a.w); }
   function posiziona(){ attori.forEach((a,i)=>{ const L=limiti(); a.x = (i%2 ? L.w - a.w - 10 : 10); a.y = (i<2 ? 0 : L.h - a.w - 10); meta(a); }); }
 
-  function effetto(x,y,simboli){
-    for(let k=0;k<3;k++){
+  function effetto(x,y,simboli,quanti){
+    for(let k=0;k<(quanti||3);k++){
       const s = document.createElement('span'); s.className='effetto';
       s.textContent = simboli[Math.floor(Math.random()*simboli.length)];
       s.style.left = x + 'px'; s.style.top = y + 'px';
@@ -203,19 +213,55 @@
       campo.appendChild(s); setTimeout(()=>s.remove(),1800);
     }
   }
-  const GIOCHI = ['abbraccio','rincorsa','saltelli'];
-  let prossimoGioco = performance.now() + 4000;
+  const GIOCHI = ['abbraccio','rincorsa','saltelli','palla','neve','palla','neve','rincorsa'];
+  let prossimoGioco = performance.now() + 3500;
+  const proiettili = [];
   function nuovoGioco(ora){
     const liberi = attori.filter(a=>a.stato==='cammina');
     if (liberi.length < 2) return;
-    liberi.sort(()=>Math.random()-.5);
-    const [a,b] = liberi, gioco = GIOCHI[Math.floor(Math.random()*GIOCHI.length)];
-    a.amico=b; b.amico=a;
-    if (gioco==='rincorsa'){ a.stato='insegue'; b.stato='scappa'; a.fino=b.fino=ora+4500; }
-    else { a.stato=b.stato='va'; a.gioco=b.gioco=gioco; const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
-           a.tx=mx-a.w*0.55; a.ty=my; b.tx=mx+b.w*0.55; b.ty=my; a.fino=b.fino=ora+6000; }
+    // sceglie la coppia più vicina (con un po' di caso)
+    let coppia=null, best=1e9;
+    for (let i=0;i<liberi.length;i++) for (let j=i+1;j<liberi.length;j++){
+      const d = Math.hypot(liberi[i].x-liberi[j].x, liberi[i].y-liberi[j].y) * (0.6+Math.random()*0.8);
+      if (d<best){ best=d; coppia=[liberi[i],liberi[j]]; }
+    }
+    if (Math.random()<.5) coppia.reverse();
+    const [a,b] = coppia, gioco = GIOCHI[Math.floor(Math.random()*GIOCHI.length)];
+    a.amico=b; b.amico=a; a.gioco=b.gioco=gioco;
+    if (gioco==='rincorsa'){ a.stato='insegue'; b.stato='scappa'; a.fino=b.fino=ora+4500; return; }
+    const L = limiti(), dist = (gioco==='palla'||gioco==='neve') ? Math.min(150, L.w*0.45) : 0;
+    let mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
+    mx = Math.max(dist/2 + a.w*0.6, Math.min(L.w - dist/2 - b.w*0.6, mx));
+    a.tx = mx - dist/2 - a.w*0.55; b.tx = mx + dist/2 - b.w*0.45; a.ty = my; b.ty = my + (dist ? 6 : 0);
+    a.stato = b.stato = 'va'; a.fino = b.fino = ora + 15000;
   }
-  function libera(a){ a.stato='cammina'; a.amico=null; meta(a); }
+  function libera(a){ a.stato='cammina'; a.amico=null; a.lanci=0; meta(a); }
+  function centro(a){ return { x: a.x + a.w/2, y: a.y + a.w*0.35 }; }
+  function lancia(da, a, tipo){
+    const el = document.createElement('span'); el.className = 'proiettile ' + tipo; campo.appendChild(el);
+    da.salto = 0.6; da.faccia = a.x > da.x ? 1 : -1;
+    proiettili.push({ el, da, a, tipo, t0: performance.now(), durata: tipo==='neve' ? 600 : 800 });
+  }
+  function aggiornaProiettili(ora){
+    for (let i = proiettili.length - 1; i >= 0; i--){
+      const p = proiettili[i], k = Math.min(1, (ora - p.t0) / p.durata);
+      const s = centro(p.da), d = centro(p.a);
+      const x = s.x + (d.x - s.x) * k, y = s.y + (d.y - s.y) * k - Math.sin(k * Math.PI) * (p.tipo==='neve' ? 45 : 80);
+      p.el.style.transform = 'translate(' + (x-9) + 'px,' + (y-9) + 'px) rotate(' + (k*540) + 'deg)';
+      if (k >= 1){
+        p.el.remove(); proiettili.splice(i,1);
+        const r = p.a, t = p.da;
+        if (p.tipo==='neve'){ effetto(d.x, d.y, ['❄️','💥','❄️'], 3); r.salto = 1; }
+        else { r.salto = 0.5; }
+        r.lanci = (r.lanci||0) + 1;
+        const tot = (t.lanci||0) + r.lanci;
+        if (r.amico !== t || r.stato !== 'gioca') continue;
+        if (tot >= (p.tipo==='neve' ? 6 : 7)){
+          setTimeout(()=>{ effetto((d.x+s.x)/2, Math.min(d.y,s.y)-10, p.tipo==='neve' ? ['😂','❄️'] : ['🎉','✨'], 3); libera(r); libera(t); }, 500);
+        } else setTimeout(()=>{ if (r.amico===t && r.stato==='gioca') lancia(r, t, p.tipo); }, p.tipo==='neve' ? 350 : 450);
+      }
+    }
+  }
 
   let ultimo = performance.now(), iniziato = false;
   function passo(ora){
@@ -225,21 +271,27 @@
     if (ora > prossimoGioco){ nuovoGioco(ora); prossimoGioco = ora + 5000 + Math.random()*5000; }
     attori.forEach(a=>{
       let vel = a.v, dx, dy;
+      if (a.stato==='va') vel*=1.8;
       if (a.stato==='insegue' && a.amico){ a.tx=a.amico.x; a.ty=a.amico.y; vel*=1.7; }
       if (a.stato==='scappa' && a.amico){ a.tx = a.x + (a.x - a.amico.x); a.ty = a.y + (a.y - a.amico.y); vel*=1.5; }
       if ((a.stato==='insegue'||a.stato==='scappa') && ora>a.fino){ effetto(a.x+a.w/2,a.y,['😂','✨']); libera(a); }
       if (a.stato==='gioca'){
-        if (ora>a.fino) libera(a);
+        if (ora>a.fino){ if (a.amico && a.amico.amico===a) libera(a.amico); libera(a); }
         else if (a.gioco==='saltelli' && a.salto<=0 && Math.random()<0.04) a.salto=1;
       }
       if (a.stato==='fermo' && ora>a.fino) libera(a);
+      if ((a.stato==='va'||a.stato==='gioca') && (!a.amico || a.amico.amico!==a)) libera(a);
       if (a.stato!=='gioca' && a.stato!=='fermo'){
         a.tx=Math.max(0,Math.min(L.w-a.w,a.tx)); a.ty=Math.max(0,Math.min(L.h-a.w,a.ty));
         dx=a.tx-a.x; dy=a.ty-a.y; const d=Math.hypot(dx,dy);
         if (d < 4){
           if (a.stato==='va'){
-            a.stato='gioca'; a.fino=ora+3000;
-            if (a.amico && a.amico.stato==='gioca'){
+            a.stato='gioca'; if (a.gioco!=='palla' && a.gioco!=='neve') a.fino=ora+3000;
+            if (a.amico && a.amico.stato==='gioca' && (a.gioco==='palla'||a.gioco==='neve')){
+              a.faccia = a.amico.x > a.x ? 1 : -1; a.amico.faccia = -a.faccia;
+              a.lanci = a.amico.lanci = 0;
+              lancia(a, a.amico, a.gioco);
+            } else if (a.amico && a.amico.stato==='gioca'){
               a.faccia = a.amico.x > a.x ? 1 : -1; a.amico.faccia = -a.faccia;
               effetto((a.x+a.amico.x)/2 + a.w/2, Math.min(a.y,a.amico.y), a.gioco==='abbraccio' ? ['💖','💕','❤️'] : ['⭐','✨','🎶']);
               a.salto = a.amico.salto = 1;
@@ -253,6 +305,8 @@
         a.fase += 0.18*dt*vel;
       }
       if (a.salto>0) a.salto = Math.max(0, a.salto - 0.035*dt);
+      if (a.schiaccia>0) a.schiaccia = Math.max(0, a.schiaccia - 0.05*dt);
+      const sq = a.schiaccia>0 ? Math.sin(a.schiaccia*Math.PI)*0.25 : 0;
       const muove = a.stato!=='gioca' && a.stato!=='fermo';
       const bob = muove ? Math.abs(Math.sin(a.fase))*-6 : 0;
       const jump = a.salto>0 ? -Math.sin(a.salto*Math.PI)*26 : 0;
@@ -260,8 +314,9 @@
       const incl = muove ? Math.sin(a.fase)*5 : 0;
       a.el.style.transform = 'translate('+a.x+'px,'+a.y+'px)';
       a.el.style.zIndex = Math.round(a.y) + (a.el.classList.contains('parla') ? 1000 : 0);
-      a.corpo.style.transform = 'translateY('+(bob+jump)+'px) scaleX('+giro+') rotate('+incl+'deg)';
+      a.corpo.style.transform = 'translateY('+(bob+jump)+'px) scale('+(giro*(1+sq))+','+(1-sq)+') rotate('+incl+'deg)';
     });
+    aggiornaProiettili(ora);
     requestAnimationFrame(passo);
   }
   requestAnimationFrame(passo);
@@ -280,7 +335,7 @@
     if (oggi.mese === 12 && oggi.giorno === n && !aperte.includes(n)) b.classList.add('oggi');
     b.setAttribute('aria-label','Giorno ' + n);
     b.innerHTML =
-      '<div class="dentro">' + DISEGNI[PERSONAGGI[(n-1) % PERSONAGGI.length].disegno] + '</div>' +
+      '<div class="dentro">' + (n === 24 ? '🎁' : ['⭐','💖','🎄','❄️','🍪','🎀'][n % 6]) + '</div>' +
       '<div class="anta"><span class="numero">' + n + '</span>' +
       (sbloccato(n) ? '' : '<span class="lucchetto">🔒</span>') + '</div>';
     b.addEventListener('click',()=>apri(n,b));
