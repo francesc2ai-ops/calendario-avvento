@@ -9,6 +9,10 @@
 const NOME = "Polla";
 const MODALITA_PROVA = false;
 
+// Fino a che giorno i messaggi sono pronti. Le caselle dopo questo numero restano
+// chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
+const GIORNI_PRONTI = 3;
+
 // I personaggi: ogni giorno uno di loro porta il messaggio.
 // Cambia pure i nomi e le frasi che dicono quando li tocchi.
 const PERSONAGGI = [

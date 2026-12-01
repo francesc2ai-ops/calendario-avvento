@@ -203,8 +203,14 @@
     return {anno:g('year'), mese:g('month'), giorno:g('day')};
   }
   const oggi = oggiRoma();
+  function arrivato(n){
+    if (oggi.mese === 12) return oggi.giorno >= n;
+    return oggi.mese === 1;
+  }
+  function pronto(n){ return typeof GIORNI_PRONTI === 'undefined' || n <= GIORNI_PRONTI; }
   function sbloccato(n){
     if (MODALITA_PROVA) return true;
+    if (!pronto(n)) return false;
     if (oggi.mese === 12) return oggi.giorno >= n;
     if (oggi.mese === 1) return true;          // a gennaio resta tutto aperto
     return false;
@@ -416,7 +422,7 @@
     b.className = 'casella c' + (i % 3);
     if (grandi.has(n)) b.classList.add('grande');
     if (aperte.includes(n)) b.classList.add('aperta');
-    if (oggi.mese === 12 && oggi.giorno === n && !aperte.includes(n)) b.classList.add('oggi');
+    if (oggi.mese === 12 && oggi.giorno === n && !aperte.includes(n) && sbloccato(n)) b.classList.add('oggi');
     b.setAttribute('aria-label','Giorno ' + n);
     b.innerHTML =
       '<div class="dentro">' + (n === 24 ? '🎁' : ['⭐','💖','🎄','❄️','🍪','🎀'][n % 6]) + '</div>' +
@@ -434,6 +440,7 @@
   function apri(n,b){
     if (!sbloccato(n)){
       b.classList.remove('trema'); void b.offsetWidth; b.classList.add('trema');
+      if (arrivato(n)){ mostraToast('Gli elfi stanno ancora incartando questa sorpresa… torna più tardi! 🧝'); return; }
       tentativi[n] = (tentativi[n]||0) + 1;
       if (tentativi[n] > 2){ tentativi[n] = 0; babbo.classList.add('vis'); return; }
       mostraToast(oggi.mese === 12
