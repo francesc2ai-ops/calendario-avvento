@@ -77,32 +77,25 @@
   .biglietto img{width:100%;border-radius:12px;margin-top:16px;display:block}
   .chiudi{margin-top:22px;background:var(--rosso);color:#fff;border:none;border-radius:999px;
     padding:12px 28px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
-  /* personaggi in giro */
-  header{position:relative}
-  .pg{position:absolute;z-index:3;background:none;border:none;padding:0;cursor:pointer;
-      filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:dondola 3s ease-in-out infinite}
+  /* personaggi che girano e giocano */
+  .scena{position:relative}
+  .campo{position:absolute;inset:-70px -6px -90px -6px;pointer-events:none;z-index:4}
+  .pg{position:absolute;left:0;top:0;background:none;border:none;padding:0;cursor:pointer;
+      pointer-events:auto;will-change:transform}
+  .pg .corpo{filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));transform-origin:50% 100%}
   .pg svg{width:100%;height:auto;display:block;pointer-events:none}
   .pg .fumetto{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.6);opacity:0;
       background:var(--panna);color:var(--testo);font-size:.8rem;font-weight:700;line-height:1.3;
       padding:8px 10px;border-radius:12px;width:150px;text-align:center;pointer-events:none;
-      transition:.25s;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+      transition:.25s;box-shadow:0 4px 12px rgba(0,0,0,.35);z-index:2}
   .pg .fumetto b{display:block;color:var(--rosso)}
+  .pg.parla{z-index:5}
   .pg.parla .fumetto{opacity:1;transform:translate(-50%,-4px) scale(1)}
-  .pg.parla{animation:saltello .5s}
-  @keyframes dondola{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) + 4deg)) translateY(-5px)}}
-  @keyframes saltello{40%{transform:translateY(-14px) scale(1.06)}}
-  .pg-polla{width:78px;left:4px;top:8px;--r:-8deg}
-  .pg-polpetta{width:92px;right:2px;top:22px;--r:6deg;animation-delay:.8s}
-  .scena{position:relative}
-  .pg-shack{width:120px;right:-8px;top:-72px;--r:-6deg;animation-delay:.4s}
-  .pg-chicken{width:96px;left:-6px;bottom:-112px;--r:5deg;animation-delay:1.2s}
-  .pg-shack .fumetto{left:30%}.pg-polla .fumetto,.pg-polpetta .fumetto{bottom:auto;top:100%}.pg-polla .fumetto{left:80%}.pg-polpetta .fumetto{left:0%}
-  @media (min-width:620px){.pg-polla{width:110px;left:8%}.pg-polpetta{width:130px;right:8%}
-     .pg-shack{width:150px;top:-74px}.pg-chicken{width:120px;bottom:-100px}}
-  header{padding-left:80px;padding-right:80px}
-  @media (min-width:620px){header{padding-left:16px;padding-right:16px}}
-  main{padding-top:64px}
-  footer{padding-top:96px}
+  .effetto{position:absolute;font-size:18px;pointer-events:none;animation:vola 1.4s ease-out forwards}
+  @keyframes vola{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}
+     100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-60px) scale(1.2)}}
+  main{padding-top:70px}
+  footer{padding-top:100px}
   .dentro svg{width:80%;height:80%}
   .portatore{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-weight:600;color:#6b5a60;font-size:.95rem}
   .amico-disegno{width:96px;display:block}.amico-disegno svg{width:100%;height:auto;display:block}
@@ -116,14 +109,11 @@
   <h1 id="titolo">Calendario dell'Avvento</h1>
   <p class="sotto">Una casella al giorno, fino a Natale ✨</p>
   <div class="countdown" id="countdown"></div>
-  <button class="pg pg-polla" data-i="0"></button>
-  <button class="pg pg-polpetta" data-i="3"></button>
 </header>
 
 <main><div class="scena">
-  <button class="pg pg-shack" data-i="2"></button>
   <div class="griglia" id="griglia"></div>
-  <button class="pg pg-chicken" data-i="1"></button>
+  <div class="campo" id="campo"></div>
 </div></main>
 <footer>Fatto con 💖 per te</footer>
 
@@ -179,18 +169,103 @@
     cd.textContent = '⏳ Si comincia il 1° dicembre';
   }
 
-  // ---- personaggi ----
-  document.querySelectorAll('.pg').forEach(b=>{
-    const p = PERSONAGGI[+b.dataset.i];
-    b.setAttribute('aria-label',p.nome);
-    b.innerHTML = DISEGNI[p.disegno] + '<span class="fumetto"><b>'+p.nome+'</b>'+p.frase+'</span>';
+  // ---- personaggi che girano e giocano ----
+  const campo = document.getElementById('campo');
+  // larghezza (px) e verso in cui guarda il disegno: 1 = destra, -1 = sinistra, 0 = di fronte
+  const FORMA = { toro:{w:72,verso:0}, drago:{w:72,verso:0}, squalo:{w:96,verso:1}, gatto:{w:84,verso:-1} };
+  const attori = PERSONAGGI.map((p,i)=>{
+    const f = FORMA[p.disegno] || {w:64,verso:0};
+    const b = document.createElement('button');
+    b.className = 'pg'; b.style.width = f.w + 'px'; b.setAttribute('aria-label',p.nome);
+    b.innerHTML = '<div class="corpo">' + DISEGNI[p.disegno] + '</div><span class="fumetto"><b>'+p.nome+'</b>'+p.frase+'</span>';
+    campo.appendChild(b);
+    const a = { p, el:b, corpo:b.firstChild, w:f.w, verso:f.verso, x:0, y:0, tx:0, ty:0,
+                v: 0.55 + Math.random()*0.35, faccia:1, fase:Math.random()*6, salto:0, stato:'cammina', fino:0, amico:null };
     let t;
-    b.addEventListener('click',()=>{
-      document.querySelectorAll('.pg.parla').forEach(x=>{ if(x!==b) x.classList.remove('parla'); });
-      b.classList.remove('parla'); void b.offsetWidth; b.classList.add('parla');
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      attori.forEach(x=>{ if(x!==a) x.el.classList.remove('parla'); });
+      b.classList.add('parla'); a.stato='fermo'; a.fino=performance.now()+3000; a.salto=1;
       clearTimeout(t); t = setTimeout(()=>b.classList.remove('parla'),3000);
     });
+    return a;
   });
+  function limiti(){ return { w: campo.clientWidth, h: campo.clientHeight }; }
+  function meta(a){ const L=limiti(); a.tx = Math.random()*(L.w - a.w); a.ty = Math.random()*(L.h - a.w); }
+  function posiziona(){ attori.forEach((a,i)=>{ const L=limiti(); a.x = (i%2 ? L.w - a.w - 10 : 10); a.y = (i<2 ? 0 : L.h - a.w - 10); meta(a); }); }
+
+  function effetto(x,y,simboli){
+    for(let k=0;k<3;k++){
+      const s = document.createElement('span'); s.className='effetto';
+      s.textContent = simboli[Math.floor(Math.random()*simboli.length)];
+      s.style.left = x + 'px'; s.style.top = y + 'px';
+      s.style.setProperty('--dx', (Math.random()*50-25)+'px'); s.style.animationDelay = (k*0.15)+'s';
+      campo.appendChild(s); setTimeout(()=>s.remove(),1800);
+    }
+  }
+  const GIOCHI = ['abbraccio','rincorsa','saltelli'];
+  let prossimoGioco = performance.now() + 4000;
+  function nuovoGioco(ora){
+    const liberi = attori.filter(a=>a.stato==='cammina');
+    if (liberi.length < 2) return;
+    liberi.sort(()=>Math.random()-.5);
+    const [a,b] = liberi, gioco = GIOCHI[Math.floor(Math.random()*GIOCHI.length)];
+    a.amico=b; b.amico=a;
+    if (gioco==='rincorsa'){ a.stato='insegue'; b.stato='scappa'; a.fino=b.fino=ora+4500; }
+    else { a.stato=b.stato='va'; a.gioco=b.gioco=gioco; const mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+           a.tx=mx-a.w*0.55; a.ty=my; b.tx=mx+b.w*0.55; b.ty=my; a.fino=b.fino=ora+6000; }
+  }
+  function libera(a){ a.stato='cammina'; a.amico=null; meta(a); }
+
+  let ultimo = performance.now(), iniziato = false;
+  function passo(ora){
+    if (!iniziato){ posiziona(); iniziato = true; }
+    const dt = Math.min(3,(ora-ultimo)/16.7); ultimo = ora;
+    const L = limiti();
+    if (ora > prossimoGioco){ nuovoGioco(ora); prossimoGioco = ora + 5000 + Math.random()*5000; }
+    attori.forEach(a=>{
+      let vel = a.v, dx, dy;
+      if (a.stato==='insegue' && a.amico){ a.tx=a.amico.x; a.ty=a.amico.y; vel*=1.7; }
+      if (a.stato==='scappa' && a.amico){ a.tx = a.x + (a.x - a.amico.x); a.ty = a.y + (a.y - a.amico.y); vel*=1.5; }
+      if ((a.stato==='insegue'||a.stato==='scappa') && ora>a.fino){ effetto(a.x+a.w/2,a.y,['😂','✨']); libera(a); }
+      if (a.stato==='gioca'){
+        if (ora>a.fino) libera(a);
+        else if (a.gioco==='saltelli' && a.salto<=0 && Math.random()<0.04) a.salto=1;
+      }
+      if (a.stato==='fermo' && ora>a.fino) libera(a);
+      if (a.stato!=='gioca' && a.stato!=='fermo'){
+        a.tx=Math.max(0,Math.min(L.w-a.w,a.tx)); a.ty=Math.max(0,Math.min(L.h-a.w,a.ty));
+        dx=a.tx-a.x; dy=a.ty-a.y; const d=Math.hypot(dx,dy);
+        if (d < 4){
+          if (a.stato==='va'){
+            a.stato='gioca'; a.fino=ora+3000;
+            if (a.amico && a.amico.stato==='gioca'){
+              a.faccia = a.amico.x > a.x ? 1 : -1; a.amico.faccia = -a.faccia;
+              effetto((a.x+a.amico.x)/2 + a.w/2, Math.min(a.y,a.amico.y), a.gioco==='abbraccio' ? ['💖','💕','❤️'] : ['⭐','✨','🎶']);
+              a.salto = a.amico.salto = 1;
+            }
+          } else if (a.stato==='cammina'){ a.stato='fermo'; a.fino=ora+800+Math.random()*2200; }
+          else if (a.stato==='scappa'){ meta(a); }
+        } else {
+          a.x += dx/d*vel*dt; a.y += dy/d*vel*dt;
+          if (Math.abs(dx)>1) a.faccia = dx>0 ? 1 : -1;
+        }
+        a.fase += 0.18*dt*vel;
+      }
+      if (a.salto>0) a.salto = Math.max(0, a.salto - 0.035*dt);
+      const muove = a.stato!=='gioca' && a.stato!=='fermo';
+      const bob = muove ? Math.abs(Math.sin(a.fase))*-6 : 0;
+      const jump = a.salto>0 ? -Math.sin(a.salto*Math.PI)*26 : 0;
+      const giro = a.verso===0 ? 1 : a.faccia*a.verso;
+      const incl = muove ? Math.sin(a.fase)*5 : 0;
+      a.el.style.transform = 'translate('+a.x+'px,'+a.y+'px)';
+      a.el.style.zIndex = Math.round(a.y) + (a.el.classList.contains('parla') ? 1000 : 0);
+      a.corpo.style.transform = 'translateY('+(bob+jump)+'px) scaleX('+giro+') rotate('+incl+'deg)';
+    });
+    requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+  addEventListener('resize',()=>attori.forEach(meta));
 
   // ---- ordine sparso ma sempre uguale ----
   const ordine = [7,15,1,22,11,4,18,9,24,13,3,20,6,16,10,2,21,12,5,19,14,8,23,17];
