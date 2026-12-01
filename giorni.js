@@ -9,6 +9,15 @@
 const NOME = "Polla";
 const MODALITA_PROVA = false;
 
+// I personaggi: ogni giorno uno di loro porta il messaggio.
+// Cambia pure i nomi e le frasi che dicono quando li tocchi.
+const PERSONAGGI = [
+  { nome: "Torello",   foto: "foto/toro.jpg",   frase: "Muuu! Oggi niente cornate, solo coccole." },
+  { nome: "Draghetto", foto: "foto/drago.jpg",  frase: "Sputo fuoco solo per scaldarti le mani!" },
+  { nome: "Squaletto", foto: "foto/squalo.jpg", frase: "Ho tanti denti, ma mordo solo i biscotti di Natale." },
+  { nome: "Micia",     foto: "foto/gatto.jpg",  frase: "Miao… apri la casella, dai!" },
+];
+
 const GIORNI = [
   { giorno: 1,  titolo: "Si comincia!",        messaggio: "24 giorni, 24 sorprese. Ogni mattina apri una casella: oggi ti dico solo che sei la cosa più bella che mi sia capitata.", foto: "" },
   { giorno: 2,  titolo: "Buongiorno",          messaggio: "Buon 2 dicembre! Oggi sorridi, che quando lo fai migliori la giornata a tutti (soprattutto a me).", foto: "" },

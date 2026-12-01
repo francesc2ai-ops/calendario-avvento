@@ -77,6 +77,15 @@
   .biglietto img{width:100%;border-radius:12px;margin-top:16px;display:block}
   .chiudi{margin-top:22px;background:var(--rosso);color:#fff;border:none;border-radius:999px;
     padding:12px 28px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+  .banda{display:flex;justify-content:center;gap:10px;margin-top:18px}
+  .amico{width:62px;height:62px;border-radius:50%;overflow:hidden;border:3px solid var(--oro);
+    background:var(--panna);padding:0;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.35);
+    animation:salta 2.4s ease-in-out infinite}
+  .amico:nth-child(2){animation-delay:.3s}.amico:nth-child(3){animation-delay:.6s}.amico:nth-child(4){animation-delay:.9s}
+  .amico img{width:100%;height:100%;object-fit:cover;display:block}
+  @keyframes salta{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  .portatore{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-weight:600;color:#6b5a60;font-size:.95rem}
+  .portatore img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:3px solid var(--oro)}
   footer{position:relative;z-index:1;text-align:center;opacity:.6;font-size:.85rem;padding-bottom:24px}
 </style>
 </head>
@@ -87,6 +96,7 @@
   <h1 id="titolo">Calendario dell'Avvento</h1>
   <p class="sotto">Una casella al giorno, fino a Natale ✨</p>
   <div class="countdown" id="countdown"></div>
+  <div class="banda" id="banda"></div>
 </header>
 
 <main><div class="griglia" id="griglia"></div></main>
@@ -96,6 +106,7 @@
   <div class="biglietto" role="dialog" aria-modal="true">
     <div class="data" id="bData"></div>
     <h2 id="bTitolo"></h2>
+    <div class="portatore"><img id="bAmico" alt=""><span id="bAmicoTesto"></span></div>
     <p id="bTesto"></p>
     <img id="bFoto" alt="" hidden>
     <button class="chiudi" id="chiudi">Chiudi</button>
@@ -142,6 +153,16 @@
     cd.textContent = '⏳ Si comincia il 1° dicembre';
   }
 
+  // ---- personaggi ----
+  const banda = document.getElementById('banda');
+  PERSONAGGI.forEach(p=>{
+    const b = document.createElement('button');
+    b.className = 'amico'; b.setAttribute('aria-label',p.nome);
+    b.innerHTML = '<img src="'+p.foto+'" alt="'+p.nome+'">';
+    b.onclick = ()=>mostraToast(p.nome + ': “' + p.frase + '”');
+    banda.appendChild(b);
+  });
+
   // ---- ordine sparso ma sempre uguale ----
   const ordine = [7,15,1,22,11,4,18,9,24,13,3,20,6,16,10,2,21,12,5,19,14,8,23,17];
   const grandi = new Set([24,12,1]);
@@ -182,6 +203,9 @@
     document.getElementById('bData').textContent = n + ' dicembre';
     document.getElementById('bTitolo').textContent = d.titolo;
     document.getElementById('bTesto').textContent = d.messaggio;
+    const amico = PERSONAGGI[(n-1) % PERSONAGGI.length];
+    document.getElementById('bAmico').src = amico.foto;
+    document.getElementById('bAmicoTesto').textContent = 'Oggi te lo porta ' + amico.nome;
     const img = document.getElementById('bFoto');
     if (d.foto){ img.src = d.foto; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
     sfondo.classList.add('vis');
@@ -194,7 +218,7 @@
   function mostraToast(t){
     const el = document.getElementById('toast');
     el.textContent = t; el.classList.add('vis');
-    clearTimeout(tId); tId = setTimeout(()=>el.classList.remove('vis'),2200);
+    clearTimeout(tId); tId = setTimeout(()=>el.classList.remove('vis'),2800);
   }
 
   // ---- neve + coriandoli ----
