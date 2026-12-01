@@ -79,10 +79,10 @@
     padding:12px 28px;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
   /* personaggi che girano e giocano */
   .scena{position:relative}
-  .campo{position:absolute;inset:-70px -6px -90px -6px;pointer-events:none;z-index:4}
+  .campo{position:absolute;inset:-46px -6px -80px -6px;pointer-events:none;z-index:4}
   .pg{position:absolute;left:0;top:0;background:none;border:none;padding:0;cursor:pointer;
       pointer-events:auto;will-change:transform}
-  .pg .corpo{filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));transform-origin:50% 100%}
+  .pg .corpo{filter:drop-shadow(0 4px 5px rgba(0,0,0,.25));transform-origin:50% 100%}
   .pg svg{width:100%;height:auto;display:block;pointer-events:none}
   .pg .fumetto{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.6);opacity:0;
       background:var(--panna);color:var(--testo);font-size:.8rem;font-weight:700;line-height:1.3;
@@ -97,8 +97,34 @@
   .proiettile{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;pointer-events:none;z-index:2000}
   .proiettile.palla{background:conic-gradient(#c8323c 0 25%,#fff7ea 0 50%,#2d6fb8 0 75%,#f2c46d 0);box-shadow:0 3px 5px rgba(0,0,0,.4)}
   .proiettile.neve{background:radial-gradient(circle at 35% 35%,#fff,#dfe8f5);box-shadow:0 0 6px rgba(255,255,255,.7)}
-  main{padding-top:70px}
-  footer{padding-top:100px}
+  main{padding-top:4px;padding-bottom:0}
+  /* paesaggio */
+  header{overflow:visible}
+  .villaggio{position:relative;z-index:1;height:170px;margin-top:-6px}
+  .villaggio svg,.decori svg{width:100%;height:100%;display:block}
+  .prato{position:relative;z-index:1;background:#eaf2fb}
+  .decori{height:110px;margin-top:-4px}
+  footer{background:#dfe9f5;color:#6b7a90;opacity:1;padding:4px 0 calc(24px + env(safe-area-inset-bottom))}
+  .finestra{animation:luce 3s ease-in-out infinite}
+  @keyframes luce{50%{fill:#ffe9a8}}
+  .lucina{animation:brilla 1.4s ease-in-out infinite}
+  @keyframes brilla{50%{opacity:.25}}
+  .fumo{animation:fumo 4s ease-in-out infinite;transform-box:fill-box}
+  @keyframes fumo{50%{transform:translate(3px,-4px);opacity:.6}}
+  .stella{transform-box:fill-box;transform-origin:center;animation:gira 6s ease-in-out infinite}
+  @keyframes gira{50%{transform:scale(1.25) rotate(20deg)}}
+  .slitta{position:absolute;top:6px;left:0;width:130px;z-index:0;opacity:.9;pointer-events:none;
+    animation:vola-slitta 22s linear infinite;animation-delay:2s;transform:translateX(-160px)}
+  .slitta svg{width:100%;display:block}
+  @keyframes vola-slitta{0%{transform:translate(-160px,30px)}35%{transform:translate(calc(100vw + 20px),-10px)}100%{transform:translate(calc(100vw + 20px),-10px)}}
+  /* sci */
+  .pg .corpo{position:relative}
+  .sci{position:absolute;left:-14%;right:-14%;bottom:-3px;display:none}
+  .sci svg{width:100%;display:block}
+  .pg.sciando .sci{display:block}
+  .scia{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #cfdcee;
+    pointer-events:none;animation:scia 0.9s ease-out forwards}
+  @keyframes scia{to{opacity:0;transform:scale(2.2)}}
   .dentro svg{width:80%;height:80%}
   .portatore{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-weight:600;color:#6b5a60;font-size:.95rem}
   .amico-disegno{width:96px;display:block}.amico-disegno svg{width:100%;height:auto;display:block}
@@ -112,13 +138,18 @@
   <h1 id="titolo">Calendario dell'Avvento</h1>
   <p class="sotto">Una casella al giorno, fino a Natale ✨</p>
   <div class="countdown" id="countdown"></div>
+  <div class="slitta" id="slitta"></div>
 </header>
+<div class="villaggio" id="villaggio"></div>
 
+<div class="prato">
 <main><div class="scena">
   <div class="griglia" id="griglia"></div>
   <div class="campo" id="campo"></div>
 </div></main>
+<div class="decori" id="decori"></div>
 <footer>Fatto con 💖 per te</footer>
+</div>
 
 <div class="sfondo" id="sfondo">
   <div class="biglietto" role="dialog" aria-modal="true">
@@ -133,6 +164,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="personaggi.js"></script>
+<script src="paesaggio.js"></script>
 <script src="giorni.js"></script>
 <script>
 (function(){
@@ -172,15 +204,24 @@
     cd.textContent = '⏳ Si comincia il 1° dicembre';
   }
 
+  // ---- paesaggio ----
+  document.getElementById('villaggio').innerHTML = VILLAGGIO;
+  document.getElementById('decori').innerHTML = DECORI;
+  document.getElementById('slitta').innerHTML = SLITTA;
+
   // ---- personaggi che girano e giocano ----
   const campo = document.getElementById('campo');
+  const SCI = '<svg viewBox="0 0 100 14" xmlns="http://www.w3.org/2000/svg">'
+    + '<path d="M4 6 h80 q10 0 12 -6 q2 6 -6 10 h-86 q-4 0 -4 -2z" fill="#c8323c"/>'
+    + '<path d="M10 11 h80 q8 0 10 -5 q1 5 -5 8 h-85 q-3 0 -3 -2z" fill="#2d6fb8"/>'
+    + '<rect x="34" y="3" width="14" height="4" rx="1" fill="#2b2230"/><rect x="40" y="8" width="14" height="4" rx="1" fill="#2b2230"/></svg>';
   // larghezza (px) e verso in cui guarda il disegno: 1 = destra, -1 = sinistra, 0 = di fronte
   const FORMA = { toro:{w:72,verso:0}, drago:{w:72,verso:0}, squalo:{w:96,verso:1}, gatto:{w:84,verso:-1} };
   const attori = PERSONAGGI.map((p,i)=>{
     const f = FORMA[p.disegno] || {w:64,verso:0};
     const b = document.createElement('button');
     b.className = 'pg'; b.style.width = f.w + 'px'; b.setAttribute('aria-label',p.nome);
-    b.innerHTML = '<div class="corpo">' + DISEGNI[p.disegno] + '</div><span class="fumetto"><b>'+p.nome+'</b>'+p.frase+'</span>';
+    b.innerHTML = '<div class="corpo">' + DISEGNI[p.disegno] + '<span class="sci">' + SCI + '</span></div><span class="fumetto"><b>'+p.nome+'</b>'+p.frase+'</span>';
     campo.appendChild(b);
     const a = { p, el:b, corpo:b.firstChild, w:f.w, verso:f.verso, x:0, y:0, tx:0, ty:0,
                 v: 0.55 + Math.random()*0.35, faccia:1, fase:Math.random()*6, salto:0, stato:'cammina', fino:0, amico:null };
@@ -213,7 +254,7 @@
       campo.appendChild(s); setTimeout(()=>s.remove(),1800);
     }
   }
-  const GIOCHI = ['abbraccio','rincorsa','saltelli','palla','neve','palla','neve','rincorsa'];
+  const GIOCHI = ['abbraccio','rincorsa','saltelli','palla','neve','sci','palla','neve','sci','rincorsa'];
   let prossimoGioco = performance.now() + 3500;
   const proiettili = [];
   function nuovoGioco(ora){
@@ -229,13 +270,24 @@
     const [a,b] = coppia, gioco = GIOCHI[Math.floor(Math.random()*GIOCHI.length)];
     a.amico=b; b.amico=a; a.gioco=b.gioco=gioco;
     if (gioco==='rincorsa'){ a.stato='insegue'; b.stato='scappa'; a.fino=b.fino=ora+4500; return; }
+    if (gioco==='sci'){ a.amico=b.amico=null; scia(a); scia(b, a); return; }
     const L = limiti(), dist = (gioco==='palla'||gioco==='neve') ? Math.min(150, L.w*0.45) : 0;
     let mx = (a.x+b.x)/2, my = (a.y+b.y)/2;
     mx = Math.max(dist/2 + a.w*0.6, Math.min(L.w - dist/2 - b.w*0.6, mx));
     a.tx = mx - dist/2 - a.w*0.55; b.tx = mx + dist/2 - b.w*0.45; a.ty = my; b.ty = my + (dist ? 6 : 0);
     a.stato = b.stato = 'va'; a.fino = b.fino = ora + 15000;
   }
-  function libera(a){ a.stato='cammina'; a.amico=null; a.lanci=0; meta(a); }
+  function libera(a){ a.stato='cammina'; a.amico=null; a.lanci=0; a.el.classList.remove('sciando'); meta(a); }
+  // sciata: discesa veloce verso un punto lontano, con la scia nella neve
+  function scia(a, compagno){
+    const L = limiti();
+    a.stato = 'scia'; a.el.classList.add('sciando'); a.fino = performance.now() + 7000;
+    if (compagno){ a.tx = Math.max(0, Math.min(L.w - a.w, compagno.tx + (compagno.tx > L.w/2 ? -90 : 90))); a.ty = Math.min(L.h - a.w, compagno.ty + 30); return; }
+    const giu = a.y < L.h/2;
+    a.tx = a.x < L.w/2 ? L.w - a.w - Math.random()*40 : Math.random()*40;
+    a.ty = giu ? L.h*0.6 + Math.random()*(L.h*0.4 - a.w) : Math.random()*L.h*0.35;
+  }
+  let ultimaScia = 0;
   function centro(a){ return { x: a.x + a.w/2, y: a.y + a.w*0.35 }; }
   function lancia(da, a, tipo){
     const el = document.createElement('span'); el.className = 'proiettile ' + tipo; campo.appendChild(el);
@@ -272,6 +324,10 @@
     attori.forEach(a=>{
       let vel = a.v, dx, dy;
       if (a.stato==='va') vel*=1.8;
+      if (a.stato==='scia'){ vel*=2.8; if (ora>a.fino) libera(a);
+        else if (ora - (a.ultimaScia||0) > 70){ a.ultimaScia = ora;
+          const s=document.createElement('span'); s.className='scia'; s.style.left=(a.x+a.w/2-5+(Math.random()*10-5))+'px'; s.style.top=(a.y+a.w*0.9)+'px';
+          campo.insertBefore(s, campo.firstChild); setTimeout(()=>s.remove(),950); } }
       if (a.stato==='insegue' && a.amico){ a.tx=a.amico.x; a.ty=a.amico.y; vel*=1.7; }
       if (a.stato==='scappa' && a.amico){ a.tx = a.x + (a.x - a.amico.x); a.ty = a.y + (a.y - a.amico.y); vel*=1.5; }
       if ((a.stato==='insegue'||a.stato==='scappa') && ora>a.fino){ effetto(a.x+a.w/2,a.y,['😂','✨']); libera(a); }
@@ -296,7 +352,8 @@
               effetto((a.x+a.amico.x)/2 + a.w/2, Math.min(a.y,a.amico.y), a.gioco==='abbraccio' ? ['💖','💕','❤️'] : ['⭐','✨','🎶']);
               a.salto = a.amico.salto = 1;
             }
-          } else if (a.stato==='cammina'){ a.stato='fermo'; a.fino=ora+800+Math.random()*2200; }
+          } else if (a.stato==='scia'){ effetto(a.x+a.w/2, a.y, ['❄️','✨'], 2); libera(a); }
+          else if (a.stato==='cammina'){ if (Math.random()<0.15) scia(a); else { a.stato='fermo'; a.fino=ora+800+Math.random()*2200; } }
           else if (a.stato==='scappa'){ meta(a); }
         } else {
           a.x += dx/d*vel*dt; a.y += dy/d*vel*dt;
@@ -308,10 +365,10 @@
       if (a.schiaccia>0) a.schiaccia = Math.max(0, a.schiaccia - 0.05*dt);
       const sq = a.schiaccia>0 ? Math.sin(a.schiaccia*Math.PI)*0.25 : 0;
       const muove = a.stato!=='gioca' && a.stato!=='fermo';
-      const bob = muove ? Math.abs(Math.sin(a.fase))*-6 : 0;
+      const bob = (muove && a.stato!=='scia') ? Math.abs(Math.sin(a.fase))*-6 : 0;
       const jump = a.salto>0 ? -Math.sin(a.salto*Math.PI)*26 : 0;
       const giro = a.verso===0 ? 1 : a.faccia*a.verso;
-      const incl = muove ? Math.sin(a.fase)*5 : 0;
+      const incl = a.stato==='scia' ? (Math.max(-18, Math.min(18, Math.atan2(a.ty-a.y, Math.abs(a.tx-a.x)+1)*57)) * (a.verso===0 ? (a.faccia) : a.verso)) + Math.sin(ora/120)*2 : (muove ? Math.sin(a.fase)*5 : 0);
       a.el.style.transform = 'translate('+a.x+'px,'+a.y+'px)';
       a.el.style.zIndex = Math.round(a.y) + (a.el.classList.contains('parla') ? 1000 : 0);
       a.corpo.style.transform = 'translateY('+(bob+jump)+'px) scale('+(giro*(1+sq))+','+(1-sq)+') rotate('+incl+'deg)';
