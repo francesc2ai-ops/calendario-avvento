@@ -260,7 +260,7 @@
     if (oggi.mese === 12) return oggi.giorno >= n;
     return oggi.mese === 1;
   }
-  function pronto(n){ return typeof GIORNI_PRONTI === 'undefined' || n <= GIORNI_PRONTI; }
+  function pronto(n){ if (typeof GIORNI_PRONTI === 'undefined') return true; return Array.isArray(GIORNI_PRONTI) ? GIORNI_PRONTI.includes(n) : n <= GIORNI_PRONTI; }
   function sbloccato(n){
     if (MODALITA_PROVA) return true;
     if (!pronto(n)) return false;

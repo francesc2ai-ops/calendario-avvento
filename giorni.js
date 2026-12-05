@@ -10,9 +10,9 @@
 const NOME = "Polla";
 const MODALITA_PROVA = false;
 
-// Fino a che giorno i messaggi sono pronti. Le caselle dopo questo numero restano
+// Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = 5;
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 7];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -45,7 +45,7 @@ const GIORNI = [
   { giorno: 4,  titolo: "Un grande abbraccio", messaggio: "Oggi ti mando un grande caldo abbraccio 💖", foto: "", effetto: "fuoco" },
   { giorno: 5,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: un'aletta croccante del McDonald's 🍗 Da riscattare quando vuoi!", foto: "" },
   { giorno: 6,  titolo: "San Nicola",          messaggio: "Oggi è San Nicola: niente carbone per te, sei stata bravissima tutto l'anno.", foto: "" },
-  { giorno: 7,  titolo: "Una canzone",         messaggio: "Oggi ascolta la nostra canzone e pensami. Io lo sto già facendo.", foto: "" },
+  { giorno: 7,  titolo: "Sorpresa in arrivo",  messaggio: "Oggi alle 14:00 riceverai su WhatsApp una sorpresa con un simpatico ricordo 📱💌 Tieni d'occhio il telefono!", foto: "" },
   { giorno: 8,  titolo: "Si fa l'albero",      messaggio: "8 dicembre: giornata ufficiale dell'albero. Lucine, palline e cioccolata calda insieme?", foto: "" },
   { giorno: 9,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: una serata film scelta da te, senza lamentele da parte mia (giuro).", foto: "" },
   { giorno: 10, titolo: "Promemoria",          messaggio: "Promemoria del giorno: sei bellissima. Anche adesso, anche appena sveglia.", foto: "" },
