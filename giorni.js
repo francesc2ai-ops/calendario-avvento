@@ -4,6 +4,7 @@
 // nome:  come compare nel titolo
 // foto:  metti l'immagine nella cartella "foto" e scrivi il nome del file
 //        (es. "foto/mare.jpg"), oppure lascia "" per nessuna foto
+// tutti: true  fa portare il biglietto da tutti e quattro i personaggi insieme
 // effetto: "fuoco" fa partire un fuoco pieno di cuori prima del biglietto
 // MODALITA_PROVA: metti true per aprire tutte le caselle e controllare i testi
 
@@ -12,7 +13,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 7];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -44,7 +45,7 @@ const GIORNI = [
   { giorno: 3,  titolo: "Merenda speciale",    messaggio: "🎟️ Buono valido per: una merenda speciale insieme, con Coca-Cola alla cannella! Data da scegliere insieme.", foto: "" },
   { giorno: 4,  titolo: "Un grande abbraccio", messaggio: "Oggi ti mando un grande caldo abbraccio 💖", foto: "", effetto: "fuoco" },
   { giorno: 5,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: un'aletta croccante del McDonald's 🍗 Da riscattare quando vuoi!", foto: "" },
-  { giorno: 6,  titolo: "San Nicola",          messaggio: "Oggi è San Nicola: niente carbone per te, sei stata bravissima tutto l'anno.", foto: "" },
+  { giorno: 6,  titolo: "Per il nonno",        messaggio: "Oggi Polla, Mc Chicken, Shake Shack e Polpetta ti portano tanta positività e tante cose belle per il tuo nonno 🍀💖 Un abbraccio grande a lui!", foto: "", tutti: true },
   { giorno: 7,  titolo: "Sorpresa in arrivo",  messaggio: "Oggi alle 14:00 riceverai su WhatsApp una sorpresa con un simpatico ricordo 📱💌 Tieni d'occhio il telefono!", foto: "" },
   { giorno: 8,  titolo: "Si fa l'albero",      messaggio: "8 dicembre: giornata ufficiale dell'albero. Lucine, palline e cioccolata calda insieme?", foto: "" },
   { giorno: 9,  titolo: "Buono",               messaggio: "🎟️ Buono valido per: una serata film scelta da te, senza lamentele da parte mia (giuro).", foto: "" },

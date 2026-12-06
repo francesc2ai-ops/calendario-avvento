@@ -170,7 +170,7 @@
   @keyframes scia{to{opacity:0;transform:scale(2.2)}}
   .dentro svg{width:80%;height:80%}
   .portatore{display:flex;align-items:center;justify-content:center;gap:10px;margin:-4px 0 14px;font-weight:600;color:#6b5a60;font-size:.95rem}
-  .amico-disegno{width:96px;display:block}.amico-disegno svg{width:100%;height:auto;display:block}
+  .amico-disegno{width:96px;display:block}.amico-disegno.gruppo{width:auto;display:flex;align-items:flex-end;gap:2px}.amico-disegno.gruppo span{width:58px}.amico-disegno.gruppo span svg{width:100%;height:auto}.portatore:has(.gruppo){flex-direction:column;gap:4px}.amico-disegno svg{width:100%;height:auto;display:block}
   .babbo{border-color:#c8323c}
   .faccia-babbo{width:150px;margin:-10px auto 0;animation:arrabbiato .5s ease-in-out 2}
   .faccia-babbo svg{width:100%;display:block}
@@ -550,8 +550,14 @@
     document.getElementById('bTitolo').textContent = d.titolo;
     document.getElementById('bTesto').textContent = d.messaggio;
     const amico = PERSONAGGI[(n-1) % PERSONAGGI.length];
-    document.getElementById('bAmico').innerHTML = DISEGNI[amico.disegno];
-    document.getElementById('bAmicoTesto').textContent = 'Oggi te lo porta ' + amico.nome;
+    const bA = document.getElementById('bAmico');
+    if (d.tutti){
+      bA.innerHTML = PERSONAGGI.map(p=>'<span>'+DISEGNI[p.disegno]+'</span>').join(''); bA.classList.add('gruppo');
+      document.getElementById('bAmicoTesto').textContent = 'Oggi te lo portano tutti insieme';
+    } else {
+      bA.innerHTML = DISEGNI[amico.disegno]; bA.classList.remove('gruppo');
+      document.getElementById('bAmicoTesto').textContent = 'Oggi te lo porta ' + amico.nome;
+    }
     const img = document.getElementById('bFoto');
     if (d.foto){ img.src = d.foto; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
     sfondo.classList.add('vis');
