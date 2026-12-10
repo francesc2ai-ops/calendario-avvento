@@ -14,7 +14,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -50,7 +50,7 @@ const GIORNI = [
   { giorno: 7,  titolo: "Sorpresa in arrivo",  messaggio: "Oggi alle 14:00 riceverai su WhatsApp una sorpresa con un simpatico ricordo 📱💌 Tieni d'occhio il telefono!", foto: "" },
   { giorno: 8,  titolo: "Principessa 👑",      messaggio: "Ricordati sempre che sei una principessa: oggi, domani e tutti i giorni. La mia principessa 👑💖", foto: "" },
   { giorno: 9,  titolo: "Buona fortuna 🍀",    messaggio: "Oggi ti mando tanta fortuna e tanta forza per affrontare questa giornata con i migliori auspici. Spacca tutto, io faccio il tifo per te! 💖🍀", foto: "", effetto: "pioggia", simboli: ["💖","🍀"] },
-  { giorno: 10, titolo: "Promemoria",          messaggio: "Promemoria del giorno: sei bellissima. Anche adesso, anche appena sveglia.", foto: "" },
+  { giorno: 10, titolo: "Cioccolatino svizzero", messaggio: "Oggi per te c'è un cioccolatino svizzero 🍫🇨🇭 Te lo porterà Fra di persona! 💖", foto: "" },
   { giorno: 11, titolo: "Un sogno",            messaggio: "Un posto dove vorrei portarti: chiudi gli occhi e immagina noi due lì. Prima o poi ci andiamo davvero.", foto: "" },
   { giorno: 12, titolo: "Metà strada",         messaggio: "Siamo a metà! Mancano 12 giorni a Natale e io conto i minuti per passarlo con te.", foto: "" },
   { giorno: 13, titolo: "Santa Lucia",         messaggio: "La notte più lunga che ci sia… ma con te anche le notti lunghe passano in un attimo.", foto: "" },
