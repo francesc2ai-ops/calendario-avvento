@@ -14,7 +14,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -57,7 +57,7 @@ const GIORNI = [
   { giorno: 10, titolo: "Cioccolatino svizzero", messaggio: "Oggi per te c'è un cioccolatino svizzero 🍫🇨🇭 Te lo porterà Fra di persona! 💖", foto: "" },
   { giorno: 11, titolo: "Foto sorpresa 📸",    messaggio: "Oggi alle 13:00 riceverai una foto sorpresa 📸💖 Tieni d'occhio il telefono!", foto: "" },
   { giorno: 12, titolo: "Un bacio caldo 🔥",   messaggio: "Dopo tutto questo freddo ci vuole qualcosa che scaldi davvero: un bacio caldo caldo, tutto per te 💋🔥", foto: "", effetto: "pioggia", simboli: ["🔥","🔥","🔥","💋"] },
-  { giorno: 13, titolo: "Santa Lucia",         messaggio: "La notte più lunga che ci sia… ma con te anche le notti lunghe passano in un attimo.", foto: "" },
+  { giorno: 13, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un McFlurry 🍦 Da riscattare quando vuoi!", foto: "" },
   { giorno: 14, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un massaggio di 20 minuti (cronometrati, ma posso sforare).", foto: "" },
   { giorno: 15, titolo: "Grazie",              messaggio: "Grazie per la pazienza, per gli abbracci e per esserci sempre. Non lo dico abbastanza.", foto: "" },
   { giorno: 16, titolo: "Una foto",            messaggio: "Questa è una delle mie foto preferite di noi. Indovina perché.", foto: "" },
