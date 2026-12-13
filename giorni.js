@@ -14,7 +14,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -23,6 +23,10 @@ const GIORNI_NEVICATA = [2];
 // Giorni in cui i personaggi hanno freddo: bisogna accendere il fuoco strofinando
 // il dito sulla legna prima di poter aprire le caselle.
 const GIORNI_FREDDO = [12];
+
+// Giorni in cui si prepara la festa di laurea: bisogna portare gli oggetti sul tavolo
+// (trascinandoli o toccandoli) prima di poter aprire le caselle.
+const GIORNI_LAUREA = [14];
 
 // I personaggi: ogni giorno uno di loro porta il messaggio.
 // Cambia pure i nomi e le frasi che dicono quando li tocchi.
@@ -58,7 +62,7 @@ const GIORNI = [
   { giorno: 11, titolo: "Foto sorpresa 📸",    messaggio: "Oggi alle 13:00 riceverai una foto sorpresa 📸💖 Tieni d'occhio il telefono!", foto: "" },
   { giorno: 12, titolo: "Un bacio caldo 🔥",   messaggio: "Dopo tutto questo freddo ci vuole qualcosa che scaldi davvero: un bacio caldo caldo, tutto per te 💋🔥", foto: "", effetto: "pioggia", simboli: ["🔥","🔥","🔥","💋"] },
   { giorno: 13, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un McFlurry 🍦 Da riscattare quando vuoi!", foto: "" },
-  { giorno: 14, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un massaggio di 20 minuti (cronometrati, ma posso sforare).", foto: "" },
+  { giorno: 14, titolo: "Da montare insieme 🛠️", messaggio: "Il regalo di oggi è un mobile per la tua cameretta… da montare insieme! 🛠️💖 Prepara il cacciavite, io porto le coccole.", foto: "" },
   { giorno: 15, titolo: "Grazie",              messaggio: "Grazie per la pazienza, per gli abbracci e per esserci sempre. Non lo dico abbastanza.", foto: "" },
   { giorno: 16, titolo: "Una foto",            messaggio: "Questa è una delle mie foto preferite di noi. Indovina perché.", foto: "" },
   { giorno: 17, titolo: "Cena",                messaggio: "Stasera si mangia quello che vuoi tu. Scegli e io obbedisco.", foto: "" },
