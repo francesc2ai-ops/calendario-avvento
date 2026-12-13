@@ -62,7 +62,7 @@ const GIORNI = [
   { giorno: 11, titolo: "Foto sorpresa 📸",    messaggio: "Oggi alle 13:00 riceverai una foto sorpresa 📸💖 Tieni d'occhio il telefono!", foto: "" },
   { giorno: 12, titolo: "Un bacio caldo 🔥",   messaggio: "Dopo tutto questo freddo ci vuole qualcosa che scaldi davvero: un bacio caldo caldo, tutto per te 💋🔥", foto: "", effetto: "pioggia", simboli: ["🔥","🔥","🔥","💋"] },
   { giorno: 13, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un McFlurry 🍦 Da riscattare quando vuoi!", foto: "" },
-  { giorno: 14, titolo: "Da montare insieme 🛠️", messaggio: "Il regalo di oggi è un mobile per la tua cameretta… da montare insieme! 🛠️💖 Prepara il cacciavite, io porto le coccole.", foto: "" },
+  { giorno: 14, titolo: "Da montare insieme 🛠️", messaggio: "Il regalo di oggi è un mobile per la mia cameretta… da montare insieme! 🛠️💖 Prepara il cacciavite, io porto le coccole.", foto: "" },
   { giorno: 15, titolo: "Grazie",              messaggio: "Grazie per la pazienza, per gli abbracci e per esserci sempre. Non lo dico abbastanza.", foto: "" },
   { giorno: 16, titolo: "Una foto",            messaggio: "Questa è una delle mie foto preferite di noi. Indovina perché.", foto: "" },
   { giorno: 17, titolo: "Cena",                messaggio: "Stasera si mangia quello che vuoi tu. Scegli e io obbedisco.", foto: "" },
