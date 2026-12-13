@@ -202,6 +202,70 @@
   .oggetto.preso{transition:none;transform:scale(1.25);z-index:5;animation:none;cursor:grabbing}
   .oggetto.messo{transform:scale(.8);animation:none;pointer-events:none}
   @keyframes galleggia{50%{transform:translateY(-5px) rotate(4deg)}}
+  /* tema laurea */
+  .festoni{position:absolute;left:0;right:0;top:0;height:46px;z-index:2;pointer-events:none;
+    background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='46'><path d='M0 4 Q60 22 120 4' stroke='%23f2c46d' stroke-width='2' fill='none'/><path d='M6 6 L22 10 L12 34Z' fill='%23c8323c'/><path d='M36 12 L52 13 L42 40Z' fill='%23f2c46d'/><path d='M66 13 L82 12 L76 40Z' fill='%23fff7ea'/><path d='M96 10 L112 6 L108 34Z' fill='%23c8323c'/></svg>") repeat-x 0 0/120px 46px}
+  .festoni.basso{top:-4px;z-index:2}
+  .festoni.rosa{height:40px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='40'><path d='M0 4 Q50 20 100 4' stroke='%23fff7ea' stroke-width='2' fill='none'/><path d='M8 6 L22 9 L14 30Z' fill='%23ff8fa3'/><path d='M32 11 L46 12 L38 34Z' fill='%23fff7ea'/><path d='M56 12 L70 11 L64 34Z' fill='%23ffb3c6'/><path d='M80 9 L94 6 L88 30Z' fill='%23f2c46d'/></svg>") repeat-x 50px 0/100px 40px}
+  .festoni.rosa.alto{top:22px}
+  .festoni.rosa.mezzo{position:relative;top:auto;margin:-6px 0 4px}
+  .vetrina .festoni.rosa{position:absolute;top:0}
+  .laurea-oggi .countdown{background:rgba(200,50,60,.35);border-color:#f2c46d}
+  .laurea-oggi .casella .anta{box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 0 0 2px rgba(242,196,109,.6)}
+  .laurea-oggi .c1 .anta{background:linear-gradient(145deg,#d4a54a,#b5862f)}
+  .laurea-oggi .c2 .anta{background:linear-gradient(145deg,#1f1f28,#3a3a48)}
+  .laurea-oggi .campo{display:none}
+  .palco{position:relative;z-index:2;height:190px;margin-bottom:6px;text-align:center}
+  .striscione-laurea{display:inline-block;margin-top:34px;background:#c8323c;color:#fff7ea;font-weight:800;font-size:1rem;
+    padding:8px 22px;border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.25);border:2px solid #f2c46d;
+    clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%)}
+  .fila{position:absolute;left:0;right:0;bottom:4px;display:flex;justify-content:center;align-items:flex-end;gap:4px}
+  .fan{position:relative;background:none;border:none;padding:0;cursor:pointer;animation:tifo 1.6s ease-in-out infinite;
+    filter:drop-shadow(0 4px 5px rgba(0,0,0,.25))}
+  .fan svg{width:100%;height:auto;display:block}
+  @keyframes tifo{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+  .fan.evviva .corpo-fan{display:block;animation:evviva .6s ease-out}
+  @keyframes evviva{30%{transform:translateY(-26px) scale(1.08)}60%{transform:translateY(0) scale(.95,1.05)}}
+  .nuvola{position:absolute;bottom:100%;left:50%;transform:translate(-50%,6px) scale(.6);opacity:0;white-space:nowrap;
+    background:#fff7ea;color:#9e1f2a;font-weight:800;font-size:.78rem;padding:6px 9px;border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,.25);transition:.25s;pointer-events:none;z-index:3}
+  .fan.parla .nuvola{opacity:1;transform:translate(-50%,-2px) scale(1)}
+  .fan:first-child .nuvola{left:30%}.fan:last-child .nuvola{left:70%}
+  .vetrina{position:relative;z-index:2;height:330px;margin-top:6px;overflow:hidden}
+  .pioggia-cor{position:absolute;inset:0;pointer-events:none}
+  .pioggia-cor i{position:absolute;top:-12px;width:9px;height:5px;border-radius:1px;animation:cor linear infinite}
+  @keyframes cor{to{transform:translateY(345px) rotate(var(--g))}}
+  .posto-casella{position:absolute;left:50%;top:92px;width:190px;height:190px;margin-left:-95px}
+  .casella.gigante{width:100%;height:100%;aspect-ratio:auto}
+  .casella.gigante .numero{font-size:4.2rem;width:1.9em;height:1.9em}
+  .casella.gigante .dentro{font-size:4.5rem}
+  .casella.gigante .anta{box-shadow:0 0 0 4px #f2c46d,0 0 30px 8px rgba(242,196,109,.55),0 10px 20px rgba(0,0,0,.35)}
+  .casella.gigante:not(.aperta) .anta{animation:luccica 1.6s ease-in-out infinite}
+  @keyframes luccica{50%{box-shadow:0 0 0 4px #fff3c4,0 0 46px 14px rgba(242,196,109,.8),0 10px 20px rgba(0,0,0,.35)}}
+  .toccone{position:absolute;left:50%;top:-74px;width:200px;margin-left:-100px;z-index:3;pointer-events:none;
+    transform:rotate(-8deg);filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
+  .toccone svg{width:100%;display:block;overflow:visible}
+  .nappa{transform-box:fill-box;transform-origin:0 0;animation:nappa 1.8s ease-in-out infinite}
+  @keyframes nappa{50%{transform:rotate(-8deg)}}
+  .ramo{position:absolute;top:96px;width:58px;pointer-events:none}
+  .ramo svg{width:100%;display:block}
+  .ramo.sx{left:calc(50% - 160px);transform:rotate(-12deg)}
+  .ramo.dx{right:calc(50% - 160px);transform:scaleX(-1) rotate(-12deg)}
+  .pallone{position:absolute;width:34px;height:42px;border-radius:50% 50% 48% 48%;pointer-events:none;animation:pallone 3s ease-in-out infinite}
+  .pallone::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:46px;background:rgba(43,34,48,.45)}
+  .pallone.p1{left:6%;top:40px;background:#c8323c}.pallone.p2{left:16%;top:170px;background:#f2c46d;animation-delay:.6s}
+  .pallone.p3{right:6%;top:50px;background:#f2c46d;animation-delay:.3s}.pallone.p4{right:15%;top:180px;background:#c8323c;animation-delay:.9s}
+  .pallone.p5{left:2%;top:110px;background:#ff8fa3;animation-delay:.4s}.pallone.p6{right:2%;top:120px;background:#ffb3c6;animation-delay:1.1s}
+  .pallone.p7{left:26%;top:20px;background:#ffb3c6;width:28px;height:35px;animation-delay:.7s}.pallone.p8{right:24%;top:200px;background:#ff8fa3;animation-delay:.2s}
+  .pallone.p9{left:11%;top:236px;background:#ffb3c6;width:28px;height:35px;animation-delay:1.3s}.pallone.p10{right:12%;top:6px;background:#ff8fa3;width:30px;height:37px;animation-delay:.5s}
+  .pallone::before{content:"";position:absolute;left:22%;top:16%;width:22%;height:26%;border-radius:50%;background:rgba(255,255,255,.45)}
+  @keyframes pallone{50%{transform:translateY(-10px) rotate(5deg)}}
+  .stellina{position:absolute;font-size:22px;pointer-events:none;animation:brillio 1.4s ease-in-out infinite}
+  .s1{left:24%;top:70px}.s2{right:25%;top:76px;animation-delay:.4s}.s3{left:8%;top:250px;animation-delay:.8s}
+  .s4{right:9%;top:262px;animation-delay:.2s}.s5{left:30%;top:270px;animation-delay:.6s}.s6{right:30%;top:20px;animation-delay:1s}
+  @keyframes brillio{50%{transform:scale(1.35) rotate(15deg);opacity:.6}}
+  .dicitura{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:800;color:#9e1f2a;font-size:1rem}
+  @media (max-width:380px){.ramo.sx{left:4px}.ramo.dx{right:4px}}
   /* paesaggio */
   header{overflow:visible}
   .villaggio{position:relative;z-index:1;height:170px;margin-top:-6px}
@@ -338,6 +402,51 @@
   function salva(){ try { localStorage.setItem(CHIAVE, JSON.stringify(aperte)); } catch(e){} }
 
   document.getElementById('titolo').textContent = 'Per ' + NOME + ' 💖';
+
+  // ---- giorno della laurea: tutto a tema ----
+  let temaLaurea = typeof GIORNI_TEMA_LAUREA !== 'undefined' && oggi.mese === 12 && GIORNI_TEMA_LAUREA.includes(oggi.giorno);
+  if (typeof TEMA_LAUREA_FORZATO !== 'undefined') temaLaurea = TEMA_LAUREA_FORZATO;
+  if (temaLaurea){
+    const TOCCO = '<path d="M10 34 Q30 44 50 34 L50 44 Q30 54 10 44 Z" fill="#1f1f28"/><path d="M30 14 L62 26 L30 38 L-2 26 Z" fill="#2b2b36" stroke="#14141c" stroke-width="1"/><path d="M30 14 L62 26 L30 30 L-2 26 Z" fill="#3a3a48"/><circle cx="30" cy="26" r="2.6" fill="#c8323c"/><path d="M30 26 Q50 30 54 34 L54 50" stroke="#c8323c" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M50 48 L58 48 L56 60 L52 60 Z" fill="#c8323c"/><path d="M51 50 h6" stroke="#f2c46d" stroke-width="1.5"/>';
+    for (const k in DISEGNI) DISEGNI[k] = DISEGNI[k].replace(/(<g class="cappello" transform="[^"]*">)[\s\S]*?(<\/g>)/, '$1' + TOCCO + '$2');
+    document.body.classList.add('laurea-oggi');
+    document.querySelector('.sotto').textContent = 'Oggi è il tuo giorno, Dottoressa! 🎓';
+    const fest = document.createElement('div'); fest.className = 'festoni'; document.body.appendChild(fest);
+    const fest2 = document.createElement('div'); fest2.className = 'festoni basso'; document.querySelector('.prato').prepend(fest2);
+    const fr1 = document.createElement('div'); fr1.className = 'festoni rosa alto'; document.body.appendChild(fr1);
+    const fr2 = document.createElement('div'); fr2.className = 'festoni rosa alto'; fr2.style.top = '30px'; fest2.after(fr2);
+    // palco: i personaggi tutti vicini che si congratulano con la Dottoressa
+    const palco = document.createElement('div'); palco.className = 'palco';
+    palco.innerHTML = '<div class="striscione-laurea">Congratulazioni Dottoressa Polla! 🎓</div><div class="fila"></div>';
+    fest2.after(palco);
+    const fr3 = document.createElement('div'); fr3.className = 'festoni rosa mezzo'; palco.after(fr3);
+    const fila = palco.querySelector('.fila');
+    const FRASI = ['Brava Dottoressa! 🎓','Complimenti!! 👏','Evviva la Dottoressa! 🥂','Siamo fierissimi di te! 💖','Sei un genio! 🌿','Che orgoglio! ⭐','Auguriii! 🎉'];
+    const LARG = { toro:78, drago:78, squalo:100, gatto:92 };
+    const membri = PERSONAGGI.map((p,i)=>{
+      const m = document.createElement('button'); m.className = 'fan'; m.style.width = (LARG[p.disegno]||80) + 'px';
+      m.style.animationDelay = (i*0.25) + 's'; m.setAttribute('aria-label', p.nome);
+      m.innerHTML = '<span class="nuvola"></span><span class="corpo-fan">' + DISEGNI[p.disegno] + '</span>';
+      fila.appendChild(m); return m;
+    });
+    function festeggia(m, frase){
+      const nuv = m.querySelector('.nuvola');
+      nuv.textContent = frase || FRASI[Math.floor(Math.random()*FRASI.length)];
+      m.classList.remove('evviva','parla'); void m.offsetWidth; m.classList.add('evviva','parla');
+      clearTimeout(m._t); m._t = setTimeout(()=>m.classList.remove('parla'), 2200);
+      const r = m.getBoundingClientRect(), rp = palco.getBoundingClientRect();
+      for (let k=0;k<3;k++){
+        const s = document.createElement('span'); s.className = 'effetto';
+        s.textContent = ['👏','🎉','💖','🎓','✨','🥂'][Math.floor(Math.random()*6)];
+        s.style.left = (r.left - rp.left + r.width/2) + 'px'; s.style.top = (r.top - rp.top + 10) + 'px';
+        s.style.setProperty('--dx', (Math.random()*60-30)+'px'); s.style.animationDelay = (k*0.12)+'s';
+        palco.appendChild(s); setTimeout(()=>s.remove(), 1800);
+      }
+    }
+    membri.forEach(m=>m.addEventListener('click', ()=>festeggia(m)));
+    let turno = 0;
+    setInterval(()=>{ if (!document.hidden) festeggia(membri[turno++ % membri.length]); }, 1300);
+  }
 
   // ---- countdown ----
   const cd = document.getElementById('countdown');
@@ -544,7 +653,7 @@
 
   // ---- ordine sparso ma sempre uguale ----
   const ordine = [7,15,1,22,11,4,18,9,24,13,3,20,6,16,10,2,21,12,5,19,14,8,23,17];
-  const grandi = new Set([24,12,1,18]);
+  const grandi = temaLaurea ? new Set([24]) : new Set([24,12,1,18]);
   const griglia = document.getElementById('griglia');
 
   ordine.forEach((n,i)=>{
@@ -561,6 +670,28 @@
     b.addEventListener('click',()=>apri(n,b));
     griglia.appendChild(b);
   });
+  // giorno della laurea: la casella di oggi isolata in alto, grande, col tocco e le decorazioni
+  if (temaLaurea){
+    const c15 = [...griglia.children].find(c=>c.getAttribute('aria-label')==='Giorno 15');
+    if (c15){
+      const vet = document.createElement('div'); vet.className = 'vetrina';
+      const COL = ['#f2c46d','#c8323c','#3a8a65','#fff7ea','#ff8fa3','#5ab4dc'];
+      let cor = '';
+      for (let k=0;k<70;k++) cor += '<i style="left:'+(Math.random()*100)+'%;background:'+COL[k%COL.length]+';animation-delay:'+(-Math.random()*4).toFixed(2)+'s;animation-duration:'+(2.5+Math.random()*2.5).toFixed(2)+'s;--g:'+(Math.random()*720-360).toFixed(0)+'deg"></i>';
+      vet.innerHTML = '<div class="festoni rosa"></div><div class="pioggia-cor">'+cor+'</div>'
+        + '<span class="ramo sx"><svg viewBox="0 0 60 160" xmlns="http://www.w3.org/2000/svg"><path d="M40 156 Q20 90 34 6" stroke="#2f6b3f" stroke-width="3" fill="none"/><ellipse cx="42" cy="140" rx="5" ry="11" transform="rotate(35 42 140)" fill="#2f6b3f"/><ellipse cx="24" cy="126" rx="5" ry="11" transform="rotate(-35 24 126)" fill="#3a8a4f"/><ellipse cx="41" cy="112" rx="5" ry="11" transform="rotate(35 41 112)" fill="#3a8a4f"/><ellipse cx="23" cy="98" rx="5" ry="11" transform="rotate(-35 23 98)" fill="#2f6b3f"/><ellipse cx="40" cy="84" rx="5" ry="11" transform="rotate(35 40 84)" fill="#3a8a4f"/><ellipse cx="22" cy="70" rx="5" ry="11" transform="rotate(-35 22 70)" fill="#3a8a4f"/><ellipse cx="39" cy="56" rx="5" ry="11" transform="rotate(35 39 56)" fill="#2f6b3f"/><ellipse cx="20" cy="42" rx="5" ry="11" transform="rotate(-35 20 42)" fill="#3a8a4f"/><ellipse cx="38" cy="28" rx="5" ry="11" transform="rotate(35 38 28)" fill="#3a8a4f"/><ellipse cx="19" cy="14" rx="5" ry="11" transform="rotate(-35 19 14)" fill="#2f6b3f"/></svg></span><span class="ramo dx"><svg viewBox="0 0 60 160" xmlns="http://www.w3.org/2000/svg"><path d="M40 156 Q20 90 34 6" stroke="#2f6b3f" stroke-width="3" fill="none"/><ellipse cx="42" cy="140" rx="5" ry="11" transform="rotate(35 42 140)" fill="#2f6b3f"/><ellipse cx="24" cy="126" rx="5" ry="11" transform="rotate(-35 24 126)" fill="#3a8a4f"/><ellipse cx="41" cy="112" rx="5" ry="11" transform="rotate(35 41 112)" fill="#3a8a4f"/><ellipse cx="23" cy="98" rx="5" ry="11" transform="rotate(-35 23 98)" fill="#2f6b3f"/><ellipse cx="40" cy="84" rx="5" ry="11" transform="rotate(35 40 84)" fill="#3a8a4f"/><ellipse cx="22" cy="70" rx="5" ry="11" transform="rotate(-35 22 70)" fill="#3a8a4f"/><ellipse cx="39" cy="56" rx="5" ry="11" transform="rotate(35 39 56)" fill="#2f6b3f"/><ellipse cx="20" cy="42" rx="5" ry="11" transform="rotate(-35 20 42)" fill="#3a8a4f"/><ellipse cx="38" cy="28" rx="5" ry="11" transform="rotate(35 38 28)" fill="#3a8a4f"/><ellipse cx="19" cy="14" rx="5" ry="11" transform="rotate(-35 19 14)" fill="#2f6b3f"/></svg></span>'
+        + '<span class="pallone p1"></span><span class="pallone p2"></span><span class="pallone p3"></span><span class="pallone p4"></span>'
+        + '<span class="pallone p5"></span><span class="pallone p6"></span><span class="pallone p7"></span><span class="pallone p8"></span><span class="pallone p9"></span><span class="pallone p10"></span>'
+        + '<span class="stellina s1">✨</span><span class="stellina s2">⭐</span><span class="stellina s3">✨</span><span class="stellina s4">🎉</span><span class="stellina s5">💖</span><span class="stellina s6">🎊</span>'
+        + '<div class="posto-casella"><span class="toccone"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><path d="M52 62 Q100 84 148 62 L148 86 Q100 108 52 86 Z" fill="#1f1f28"/><path d="M100 10 L196 46 L100 82 L4 46 Z" fill="#2b2b36" stroke="#14141c" stroke-width="2"/><path d="M100 10 L196 46 L100 58 L4 46 Z" fill="#3a3a48"/><circle cx="100" cy="46" r="6" fill="#c8323c"/><g class="nappa"><path d="M100 46 Q150 52 160 62 L160 92" stroke="#c8323c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M152 88 L168 88 L165 110 L155 110 Z" fill="#c8323c"/><path d="M154 92 h12" stroke="#f2c46d" stroke-width="3"/></g></svg></span></div>'
+        + '<div class="dicitura">La casella di oggi 🎓</div>';
+      const palcoEl = document.querySelector('.palco');
+      (palcoEl || document.querySelector('main')).before(vet);
+      c15.classList.add('gigante'); c15.classList.remove('grande');
+      c15.querySelector('.dentro').textContent = '🎓';
+      vet.querySelector('.posto-casella').appendChild(c15);
+    }
+  }
 
   // ---- apertura ----
   const sfondo = document.getElementById('sfondo');
@@ -582,6 +713,7 @@
     b.classList.add('aperta'); b.classList.remove('oggi');
     if (!aperte.includes(n)){ aperte.push(n); salva(); }
     const dati = GIORNI.find(x=>x.giorno===n) || {};
+    if (dati.effetto === 'laurea') setTimeout(()=>{ pioggiaSimboli(['💖','🎓','🎉','🥂','🍾','🌿','🎊','📜','💐','⭐']); coriandoli(); setTimeout(coriandoli,500); setTimeout(coriandoli,1000); }, giaAperta ? 0 : 650);
     if (dati.effetto === 'pioggia') setTimeout(()=>pioggiaSimboli(dati.simboli || ['💖']), giaAperta ? 0 : 650);
     if (dati.effetto === 'fuoco') setTimeout(()=>fuocoCuori(()=>mostraBiglietto(n)), giaAperta ? 0 : 650);
     else setTimeout(()=>mostraBiglietto(n), giaAperta ? 0 : 650);
@@ -917,10 +1049,26 @@
   let W,H,fiocchi=[],festa=[];
   function dim(){ W = cv.width = innerWidth; H = cv.height = innerHeight; }
   addEventListener('resize',dim); dim();
-  for(let i=0;i<(nevicata?180:70);i++) fiocchi.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*(nevicata?3.5:2.5)+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2});
-  function coriandoli(){
+  const COL_CORIANDOLI=['#f2c46d','#c8323c','#3a8a65','#fff7ea','#ff8fa3','#5ab4dc'];
+  for(let i=0;i<(nevicata?180:(temaLaurea?240:70));i++) fiocchi.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*(nevicata?3.5:2.5)+.8,v:Math.random()*.6+.3,o:Math.random()*Math.PI*2,
+    c: temaLaurea && Math.random()<.75 ? COL_CORIANDOLI[Math.floor(Math.random()*COL_CORIANDOLI.length)] : null});
+  if (temaLaurea){
+    setTimeout(coriandoli, 800);
+    setInterval(()=>{ if (!document.hidden){ coriandoli(Math.random()*W, Math.random()*H*0.6); if (Math.random()<.6) coriandoli(Math.random()*W, Math.random()*H*0.6); } }, 1500);
+    setInterval(()=>{ if (!document.hidden && !sfondo.classList.contains('vis')) pioggiaLeggera(['🎓','🎉','💖','🎊','🥂','🌿']); }, 4000);
+  }
+  function pioggiaLeggera(simboli){
+    const box=document.getElementById('pioggia');
+    for(let k=0;k<10;k++){ const s=document.createElement('span'); s.className='goccia'; s.textContent=simboli[k%simboli.length];
+      s.style.left=(Math.random()*100)+'vw'; s.style.fontSize=(16+Math.random()*14)+'px';
+      s.style.setProperty('--dx',(Math.random()*60-30)+'px'); s.style.setProperty('--r',(Math.random()*360-180)+'deg');
+      const t=3+Math.random()*2; s.style.setProperty('--t',t+'s'); s.style.animationDelay=(Math.random()*1.5)+'s';
+      box.appendChild(s); setTimeout(()=>s.remove(),(t+1.6)*1000); }
+  }
+  function coriandoli(ox, oy){
     const col=['#f2c46d','#c8323c','#3a8a65','#fff7ea','#ff8fa3'];
-    for(let i=0;i<90;i++) festa.push({x:W/2,y:H/2,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,
+    const px = ox===undefined ? W/2 : ox, py = oy===undefined ? H/2 : oy;
+    for(let i=0;i<90;i++) festa.push({x:px,y:py,vx:(Math.random()-.5)*12,vy:Math.random()*-12-3,
       c:col[i%col.length],s:Math.random()*6+4,r:Math.random()*6,vr:(Math.random()-.5)*.3,vita:120});
   }
   (function anima(){
@@ -929,7 +1077,8 @@
     fiocchi.forEach(f=>{
       f.y+=f.v; f.o+=.01; f.x+=Math.sin(f.o)*.4;
       if(f.y>H){f.y=-5;f.x=Math.random()*W}
-      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+      if (f.c){ ctx.save(); ctx.fillStyle=f.c; ctx.translate(f.x,f.y); ctx.rotate(f.o*3); ctx.fillRect(-f.r*1.3,-f.r*.6,f.r*2.6,f.r*1.2); ctx.restore(); }
+      else { ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill(); }
     });
     festa = festa.filter(p=>p.vita-->0);
     festa.forEach(p=>{
