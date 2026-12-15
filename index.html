@@ -266,6 +266,26 @@
   @keyframes brillio{50%{transform:scale(1.35) rotate(15deg);opacity:.6}}
   .dicitura{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-weight:800;color:#9e1f2a;font-size:1rem}
   @media (max-width:380px){.ramo.sx{left:4px}.ramo.dx{right:4px}}
+  /* gioco delle pulizie */
+  .pulizie{position:absolute;left:-10px;right:-10px;top:-30px;bottom:-14px;z-index:3;touch-action:none;overflow:hidden;
+    border-radius:0 0 18px 18px;transition:opacity 1.4s;
+    background:radial-gradient(circle at 30% 40%,rgba(200,50,60,.35) 0 2px,transparent 3px) 0 0/37px 41px,
+      radial-gradient(circle at 70% 20%,rgba(90,180,220,.35) 0 2px,transparent 3px) 0 0/29px 33px,
+      radial-gradient(circle at 50% 70%,rgba(242,196,109,.5) 0 2px,transparent 3px) 0 0/23px 27px,
+      repeating-linear-gradient(90deg,#e9cfa6 0 46px,#e2c497 46px 48px)}
+  .pulizie.via{opacity:0;pointer-events:none}
+  .pulizie .testo{position:absolute;left:0;right:0;text-align:center;color:#6b3f2a;padding:0 16px}
+  .pulizie .testo h3{font-family:'Dancing Script',cursive;color:#9e1f2a;font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.1}
+  .pulizie .testo p{font-weight:700;margin-top:6px;font-size:.98rem}
+  .cestino{position:absolute;left:50%;width:120px;margin-left:-60px;transition:transform .15s}
+  .cestino.mangia{transform:scale(1.12) rotate(-4deg)}
+  .cestino svg{width:100%;display:block}
+  .pulizie .conta{position:absolute;left:0;right:0;text-align:center;color:#6b3f2a;font-weight:800}
+  .rifiuto{position:absolute;width:52px;height:52px;font-size:38px;line-height:52px;text-align:center;cursor:grab;touch-action:none;
+    user-select:none;-webkit-user-select:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3));
+    transition:left .45s ease-in,top .45s ease-in,transform .45s,opacity .45s}
+  .rifiuto.preso{transition:none;transform:scale(1.25) rotate(0deg)!important;z-index:5;cursor:grabbing}
+  .rifiuto.buttato{transform:scale(.2)!important;opacity:0;pointer-events:none}
   /* paesaggio */
   header{overflow:visible}
   .villaggio{position:relative;z-index:1;height:170px;margin-top:-6px}
@@ -621,7 +641,7 @@
             }
           } else if (a.stato==='festa'){
             a.arrivato = true; a.faccia = festaNeve && festaNeve.x > a.x + a.w/2 ? 1 : -1;
-            if (modoFesta==='laurea'){ if (a.salto<=0 && Math.random()<0.006) a.salto = 0.7; }
+            if (modoFesta==='laurea' || modoFesta==='pulizie'){ if (a.salto<=0 && Math.random()<0.006) a.salto = 0.7; }
             else if (modoFesta==='freddo'){ a.el.classList.add('brrr'); if (Math.random()<0.004) effetto(a.x+a.w/2, a.y, ['🥶','❄️','💨'], 1); }
             else if (a.salto<=0 && Math.random()<0.012){ a.salto=1; if (Math.random()<0.4) effetto(a.x+a.w/2, a.y, ['🎶','❄️','✨'], 1); }
           } else if (a.stato==='scia'){ effetto(a.x+a.w/2, a.y, ['❄️','✨'], 2); libera(a); }
@@ -1041,6 +1061,81 @@
       coriandoli(); pioggiaSimboli(['🎓','🎉','💖','🍾']);
       setTimeout(()=>{ box.classList.add('via'); festaNeve = null; modoFesta = 'neve'; attori.forEach(a=>{ if (a.stato==='festa') libera(a); }); }, 3600);
       setTimeout(()=>{ box.remove(); mostraToast('Festa pronta! Ora apri la casella di oggi 🎁'); }, 5000);
+    }
+  }
+
+  // ---- gioco delle pulizie dopo la festa ----
+  let pulizie = typeof GIORNI_PULIZIE !== 'undefined' && oggi.mese === 12 && GIORNI_PULIZIE.includes(oggi.giorno) && !nevicata && !freddo && !laurea;
+  try { if (localStorage.getItem('avvento-pulizie-' + oggiChiave)) pulizie = false; } catch(e){}
+  if (typeof PULIZIE_FORZATE !== 'undefined') pulizie = PULIZIE_FORZATE;
+  if (pulizie){
+    const scena = document.querySelector('.scena');
+    const box = document.createElement('div'); box.className = 'pulizie';
+    const larg = scena.clientWidth + 20;
+    const RIFIUTI = ['🥤','🍾','🎈','🍕','🧻','🍽️','🥂','🎊','🍰','📦','🎁','🥤'];
+    const FRASI = ['Ottimo lancio! 🏀','Che pulizia! ✨','Brava, un\'altra! 💪','Canestro! 🗑️','Sei una macchina! 🧹','Che squadra! 🤝','Evviva l\'ordine! 🧽'];
+    const binTop = 520;
+    box.innerHTML = '<div class="testo" style="top:36px"><h3>Che festa ieri! 🎉</h3>'
+      + '<p>Ora aiuta i tuoi amici a mettere in ordine:<br>butta tutto nel cestino, trascinando o toccando le cose</p></div>'
+      + '<div class="cestino" style="top:'+binTop+'px"><svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">   <ellipse cx="60" cy="124" rx="46" ry="6" fill="#000" opacity=".18"/>   <path d="M18 34 H102 L92 120 Q90 126 84 126 H36 Q30 126 28 120 Z" fill="#3a8a65"/>   <path d="M40 46 L44 112 M60 46 V112 M80 46 L76 112" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>   <rect x="10" y="22" width="100" height="16" rx="8" fill="#2f6b4f"/>   <rect x="46" y="12" width="28" height="12" rx="6" fill="none" stroke="#2f6b4f" stroke-width="5"/>   <circle cx="60" cy="82" r="15" fill="#fff7ea"/><text x="60" y="88" text-anchor="middle" font-size="16">♻️</text> </svg></div>'
+      + '<div class="conta" style="top:'+(binTop+136)+'px">0 / ' + RIFIUTI.length + ' buttati</div>';
+    scena.appendChild(box);
+    const bin = box.querySelector('.cestino'), conta = box.querySelector('.conta'), testo = box.querySelector('.testo');
+    modoFesta = 'pulizie';
+    festaNeve = { x: scena.clientWidth/2 + 6, y: binTop - 30 + 128 + 46 };
+    // sparpaglia i rifiuti senza sovrapporli troppo
+    const posti = [];
+    RIFIUTI.forEach(()=>{ let p, k=0;
+      do { p = { x: 14 + Math.random()*(larg-80), y: 150 + Math.random()*320 }; k++; }
+      while (k<60 && posti.some(q=>Math.hypot(q.x-p.x,q.y-p.y) < 62));
+      posti.push(p); });
+    let buttati = 0, turno = 0;
+    RIFIUTI.forEach((emo,i)=>{
+      const el = document.createElement('div'); el.className = 'rifiuto'; el.textContent = emo;
+      const x0 = posti[i].x, y0 = posti[i].y, rot = (Math.random()*70-35).toFixed(0);
+      el.style.left = x0+'px'; el.style.top = y0+'px'; el.style.transform = 'rotate('+rot+'deg)';
+      box.appendChild(el);
+      let start = null, off = null;
+      function butta(){
+        const rb = bin.getBoundingClientRect(), r = box.getBoundingClientRect();
+        el.classList.remove('preso'); el.classList.add('buttato');
+        el.style.left = (rb.left - r.left + rb.width/2 - 26) + 'px'; el.style.top = (rb.top - r.top + 20) + 'px';
+        setTimeout(()=>{ el.remove(); bin.classList.add('mangia'); setTimeout(()=>bin.classList.remove('mangia'),150); }, 450);
+        buttati++; conta.textContent = buttati + ' / ' + RIFIUTI.length + ' buttati';
+        const a = attori[turno++ % attori.length];
+        if (a){ a.salto = 1; effetto(a.x + a.w/2, a.y, ['✨','🧽','💖'], 2); }
+        if (buttati % 2 === 1 || buttati === RIFIUTI.length) mostraToast((a ? a.p.nome + ': ' : '') + FRASI[Math.floor(Math.random()*FRASI.length)]);
+        if (buttati === RIFIUTI.length) setTimeout(finito, 700);
+      }
+      el.addEventListener('pointerdown', e=>{
+        if (el.classList.contains('buttato')) return;
+        e.preventDefault(); e.stopPropagation();
+        const r = box.getBoundingClientRect();
+        start = {x:e.clientX, y:e.clientY}; off = {x: e.clientX - r.left - parseFloat(el.style.left), y: e.clientY - r.top - parseFloat(el.style.top)};
+        el.classList.add('preso'); try{el.setPointerCapture(e.pointerId)}catch(_){}
+      });
+      el.addEventListener('pointermove', e=>{
+        if (!start) return; const r = box.getBoundingClientRect();
+        el.style.left = (e.clientX - r.left - off.x) + 'px'; el.style.top = (e.clientY - r.top - off.y) + 'px';
+      });
+      const lascia = e=>{
+        if (!start) return;
+        const mosso = Math.hypot(e.clientX-start.x, e.clientY-start.y); start = null;
+        const rb = bin.getBoundingClientRect(), re = el.getBoundingClientRect();
+        const cx = re.left + re.width/2, cy = re.top + re.height/2;
+        const dentro = cx > rb.left - 30 && cx < rb.right + 30 && cy > rb.top - 50 && cy < rb.bottom + 10;
+        if (mosso < 10 || dentro) butta();
+        else { el.classList.remove('preso'); el.style.left = x0+'px'; el.style.top = y0+'px'; }
+      };
+      el.addEventListener('pointerup', lascia); el.addEventListener('pointercancel', lascia);
+    });
+    function finito(){
+      testo.innerHTML = '<h3>Tutto pulito! ✨</h3><p>Grazie Dottoressa, che squadra! Ora c\'è una sorpresa per te 🎁</p>';
+      try { localStorage.setItem('avvento-pulizie-' + oggiChiave, '1'); } catch(e){}
+      attori.forEach(a=>{ a.salto = 1; });
+      coriandoli(); pioggiaSimboli(['✨','🧽','💖','🫧']);
+      setTimeout(()=>{ box.classList.add('via'); festaNeve = null; modoFesta = 'neve'; attori.forEach(a=>{ if (a.stato==='festa') libera(a); }); }, 3400);
+      setTimeout(()=>{ box.remove(); mostraToast('Casa in ordine! Ora apri la casella di oggi 🎁'); }, 4800);
     }
   }
 

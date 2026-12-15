@@ -14,7 +14,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -30,6 +30,10 @@ const GIORNI_LAUREA = [14];
 
 // Giorno della laurea: tutto il calendario si veste a festa (tocchi, festoni, coriandoli).
 const GIORNI_TEMA_LAUREA = [15];
+
+// Giorni in cui c'è da pulire dopo la festa: bisogna buttare tutto nel cestino
+// (trascinando o toccando gli oggetti) prima di poter aprire le caselle.
+const GIORNI_PULIZIE = [16];
 
 // I personaggi: ogni giorno uno di loro porta il messaggio.
 // Cambia pure i nomi e le frasi che dicono quando li tocchi.
@@ -67,7 +71,7 @@ const GIORNI = [
   { giorno: 13, titolo: "Buono",               messaggio: "🎟️ Buono valido per: un McFlurry 🍦 Da riscattare quando vuoi!", foto: "" },
   { giorno: 14, titolo: "Da montare insieme 🛠️", messaggio: "Il regalo di oggi è un mobile per la mia cameretta… da montare insieme! 🛠️💖 Prepara il cacciavite, io porto le coccole.", foto: "" },
   { giorno: 15, titolo: "Auguri Dottoressa! 🎓", messaggio: "Da parte di tutti, tantissimi auguri! Non c'è nessun pensierino che possa uguagliare il riconoscimento che otterrai oggi, dopo tutto il sacrificio e gli sforzi che hai fatto. Tantissimi auguri e complimenti, Dottoressa! 🎓💖", foto: "", tutti: true, effetto: "laurea" },
-  { giorno: 16, titolo: "Una foto",            messaggio: "Questa è una delle mie foto preferite di noi. Indovina perché.", foto: "" },
+  { giorno: 16, titolo: "Sorpresa! 🤗",        messaggio: "Grazie per l'aiuto con le pulizie! E ora la sorpresa: tantissimi complimenti e abbracci per te, Dottoressa. Sei stata bravissima e siamo tutti fierissimi di te! 🤗💖🎓", foto: "", tutti: true, effetto: "pioggia", simboli: ["🤗","💖","👏","🎓","💕"] },
   { giorno: 17, titolo: "Cena",                messaggio: "Stasera si mangia quello che vuoi tu. Scegli e io obbedisco.", foto: "" },
   { giorno: 18, titolo: "Una promessa",        messaggio: "Prometto di scaldarti i piedi freddi sotto le coperte per tutto l'inverno. Sì, anche quelli gelati.", foto: "" },
   { giorno: 19, titolo: "Buono",               messaggio: "🎟️ Buono valido per: una passeggiata ai mercatini di Natale con vin brûlé offerto da me.", foto: "" },
