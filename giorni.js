@@ -14,7 +14,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -73,7 +73,7 @@ const GIORNI = [
   { giorno: 15, titolo: "Auguri Dottoressa! 🎓", messaggio: "Da parte di tutti, tantissimi auguri! Non c'è nessun pensierino che possa uguagliare il riconoscimento che otterrai oggi, dopo tutto il sacrificio e gli sforzi che hai fatto. Tantissimi auguri e complimenti, Dottoressa! 🎓💖", foto: "", tutti: true, effetto: "laurea" },
   { giorno: 16, titolo: "Sorpresa! 🤗",        messaggio: "Grazie per l'aiuto con le pulizie! E ora la sorpresa: tantissimi complimenti e abbracci per te, Dottoressa. Sei stata bravissima e siamo tutti fierissimi di te! 🤗💖🎓", foto: "", tutti: true, effetto: "pioggia", simboli: ["🤗","💖","👏","🎓","💕"] },
   { giorno: 17, titolo: "Buono",               messaggio: "🎟️ Buono valido per: una colazione insieme ☕🥐 Data da scegliere insieme!", foto: "" },
-  { giorno: 18, titolo: "Una promessa",        messaggio: "Prometto di scaldarti i piedi freddi sotto le coperte per tutto l'inverno. Sì, anche quelli gelati.", foto: "" },
+  { giorno: 18, titolo: "Un bacio grande 💋",  messaggio: "Oggi per te c'è un bacio grande grande, tutto per te 💋💖", foto: "", effetto: "pioggia", simboli: ["💋","💖","💋"] },
   { giorno: 19, titolo: "Buono",               messaggio: "🎟️ Buono valido per: una passeggiata ai mercatini di Natale con vin brûlé offerto da me.", foto: "" },
   { giorno: 20, titolo: "Il futuro",           messaggio: "Non so tutto quello che ci aspetta, ma so che lo voglio vivere con te.", foto: "" },
   { giorno: 21, titolo: "Solstizio",           messaggio: "Da oggi le giornate si allungano. Più luce, più tempo insieme.", foto: "" },
