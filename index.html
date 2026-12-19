@@ -286,6 +286,46 @@
     transition:left .45s ease-in,top .45s ease-in,transform .45s,opacity .45s}
   .rifiuto.preso{transition:none;transform:scale(1.25) rotate(0deg)!important;z-index:5;cursor:grabbing}
   .rifiuto.buttato{transform:scale(.2)!important;opacity:0;pointer-events:none}
+  /* giallo: il pacco rubato */
+  .giallo{position:absolute;left:-10px;right:-10px;top:-30px;bottom:-14px;z-index:3;overflow:hidden;border-radius:0 0 18px 18px;
+    background:radial-gradient(ellipse at 50% 0,#2d3f66,#141c30 70%);color:#fff7ea;transition:opacity 1.4s;padding:46px 14px 20px;text-align:center}
+  .giallo.via{opacity:0;pointer-events:none}
+  .nastro{position:absolute;left:-20px;right:-20px;height:26px;background:repeating-linear-gradient(-45deg,#f5c518 0 18px,#1a1a1a 18px 36px);
+    box-shadow:0 3px 6px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .nastro span{background:#f5c518;color:#1a1a1a;font-weight:900;font-size:.72rem;letter-spacing:.08em;padding:2px 10px}
+  .nastro.n1{top:10px;transform:rotate(-3deg)}
+  .giallo h3{font-family:'Dancing Script',cursive;color:#f5c518;font-size:clamp(2rem,8.5vw,2.7rem);line-height:1.1;margin-top:8px}
+  .giallo .intro{font-weight:600;margin:6px auto 14px;max-width:420px;font-size:.98rem;line-height:1.45}
+  .sospetti{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px;margin:0 auto}
+  .sospetto{position:relative;background:#fff7ea;color:#2b2230;border:none;border-radius:14px;padding:8px 6px 10px;font:inherit;cursor:pointer;
+    background-image:repeating-linear-gradient(0deg,transparent 0 17px,rgba(43,34,48,.08) 17px 18px);box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .2s}
+  .sospetto:active{transform:scale(.97)}
+  .sospetto .ritratto{height:86px;display:flex;align-items:flex-end;justify-content:center}
+  .sospetto .ritratto svg{max-height:86px;width:auto;max-width:96px}
+  .sospetto b{display:block;font-size:1rem;margin-top:4px}
+  .sospetto small{display:block;font-weight:700;font-size:.78rem;color:#9e1f2a}
+  .sospetto.fatto small{color:#2f6b4f}
+  .sospetto.scelta{outline:3px dashed #f5c518;outline-offset:3px;animation:pulsa-sosp 1.2s ease-in-out infinite}
+  @keyframes pulsa-sosp{50%{transform:scale(1.03)}}
+  .sospetto.no{animation:no .5s}
+  @keyframes no{20%{transform:translateX(-8px) rotate(-3deg)}40%{transform:translateX(8px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  .verbale{max-width:440px;margin:14px auto 0;background:#fff7ea;color:#2b2230;border-radius:14px;padding:12px 14px;text-align:left;
+    box-shadow:0 6px 14px rgba(0,0,0,.35);min-height:74px;font-size:.98rem;line-height:1.45}
+  .verbale b{color:#9e1f2a}
+  .taccuino{max-width:440px;margin:12px auto 0;background:#f5e9c8;color:#4a3a20;border-radius:10px;padding:10px 14px;text-align:left;
+    font-size:.9rem;box-shadow:0 4px 10px rgba(0,0,0,.3)}
+  .taccuino h4{font-size:.95rem;margin-bottom:4px}
+  .taccuino li{margin-left:18px}
+  .taccuino .vuoto{opacity:.6;font-style:italic}
+  .accusa{margin:16px auto 0;display:block;background:#f5c518;color:#1a1a1a;border:none;border-radius:999px;padding:13px 26px;
+    font:inherit;font-weight:900;font-size:1.05rem;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.4);animation:pulsa-sosp 1.2s ease-in-out infinite}
+  .giallo-attivo .campo{display:none}
+  .giallo{overflow-y:auto}
+  .opzioni{display:grid;gap:8px;margin-top:10px}
+  .opz{background:#fff;border:2px solid #2d3f66;color:#2b2230;border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;text-align:left;cursor:pointer}
+  .opz.ok{background:#3a8a65;border-color:#2f6b4f;color:#fff}
+  .opz.ko{background:#f3d3d3;border-color:#c8323c;color:#9e1f2a;text-decoration:line-through}
+  .esito{margin-top:8px;color:#9e1f2a;font-weight:700;font-size:.92rem}
   /* paesaggio */
   header{overflow:visible}
   .villaggio{position:relative;z-index:1;height:170px;margin-top:-6px}
@@ -789,7 +829,7 @@
     document.getElementById('bData').textContent = n + ' dicembre';
     document.getElementById('bTitolo').textContent = d.titolo;
     document.getElementById('bTesto').textContent = d.messaggio;
-    const amico = PERSONAGGI[(n-1) % PERSONAGGI.length];
+    const amico = (d.portatore && PERSONAGGI.find(p=>p.nome===d.portatore)) || PERSONAGGI[(n-1) % PERSONAGGI.length];
     const bA = document.getElementById('bAmico');
     if (d.tutti){
       bA.innerHTML = PERSONAGGI.map(p=>'<span>'+DISEGNI[p.disegno]+'</span>').join(''); bA.classList.add('gruppo');
@@ -1137,6 +1177,122 @@
       setTimeout(()=>{ box.classList.add('via'); festaNeve = null; modoFesta = 'neve'; attori.forEach(a=>{ if (a.stato==='festa') libera(a); }); }, 3400);
       setTimeout(()=>{ box.remove(); mostraToast('Casa in ordine! Ora apri la casella di oggi 🎁'); }, 4800);
     }
+  }
+
+  // ---- giallo: qualcuno ha rubato un pacco! ----
+  let giallo = typeof GIORNI_GIALLO !== 'undefined' && oggi.mese === 12 && GIORNI_GIALLO.includes(oggi.giorno) && !nevicata && !freddo && !laurea && !pulizie;
+  try { if (localStorage.getItem('avvento-giallo-' + oggiChiave)) giallo = false; } catch(e){}
+  if (typeof GIALLO_FORZATO !== 'undefined') giallo = GIALLO_FORZATO;
+  if (giallo){
+    const scena = document.querySelector('.scena');
+    document.body.classList.add('giallo-attivo');
+    // due domande per ognuno: alibi e "hai visto altro?"
+    const DOMANDE = {
+      'Polla': [
+        { t:'Muuu! Io ero al pascolo nel prato innevato. Però ho visto un\'ombra <b>con la coda</b> sfrecciare verso il laboratorio.', i:'Il ladro ha la coda' },
+        { t:'Ora che ci penso… quell\'ombra non toccava terra. Sembrava quasi <b>volare</b>!', i:'Il ladro forse vola' } ],
+      'Mc Chicken': [
+        { t:'Io? Dormivo nella mia grotta, tutto il pomeriggio. E comunque ho visto <b>Polpetta</b> gironzolare vicino al laboratorio, eh!', i:'Mc Chicken dice di aver visto Polpetta vicino al laboratorio' },
+        { t:'Il pacco? Non so niente di pacchi! E nemmeno di… <b>gelati</b>. Ma chi ha parlato di gelati? Nessuno. Appunto. 😅', i:'Mc Chicken ha parlato di gelato, ma nessuno sapeva cosa c\'era nel pacco!' } ],
+      'Shake Shack': [
+        { t:'Ero a fare il bagno nel lago ghiacciato. E poi sono uno squalo: <b>non ho le mani</b>, come lo prendo un pacco? 🦈', i:'Shake Shack non ha le mani' },
+        { t:'Però mentre nuotavo ho sentito un forte <b>rumore di ali</b> sopra di me.', i:'Si è sentito un rumore di ali' } ],
+      'Polpetta': [
+        { t:'Sì, ero vicino al laboratorio… ma stavo dando la caccia a un topolino! Miao. Non guardarmi così.', i:'Polpetta ammette di essere stata vicino al laboratorio' },
+        { t:'Però sulla neve, davanti alla porta, ho trovato <b>una scaglia azzurra e luccicante</b>. 🔎', i:'Una scaglia azzurra davanti al laboratorio' } ],
+    };
+    const QUIZ = [
+      { q:'Domanda 1 di 3: chi ha rubato il pacco?', tipo:'chi', giusta:'Mc Chicken',
+        no:{ 'Polla':'Muuu?! Sono nera e non volo! Rileggi gli indizi 😤', 'Shake Shack':'Niente mani, niente ali! 🦈😤', 'Polpetta':'Ero vicina al laboratorio, ma non ho scaglie né ali! 😾' } },
+      { q:'Domanda 2 di 3: quale indizio inchioda il colpevole?', tipo:'scelta',
+        opzioni:['Era vicino al laboratorio','Ha parlato di gelato senza sapere cosa c\'era nel pacco','Il ladro ha la coda','Non ha le mani'], giusta:1,
+        aiuto:'Mmm, questo indizio vale per più di un sospettato… cerca quello che lo tradisce davvero!' },
+      { q:'Domanda 3 di 3: cosa c\'era nel pacco rubato?', tipo:'scelta',
+        opzioni:['Un panettone 🎄','Una sciarpa 🧣','Un McFlurry 🍦','Un peluche 🧸'], giusta:2,
+        aiuto:'Pensa a cosa si è lasciato sfuggire il colpevole… e al suo nome!' },
+    ];
+    const totDomande = Object.values(DOMANDE).reduce((n,l)=>n+l.length,0);
+    const box = document.createElement('div'); box.className = 'giallo';
+    box.innerHTML = '<div class="nastro n1"><span>NON OLTREPASSARE · SCENA DEL CRIMINE · NON OLTREPASSARE</span></div><div class="giallo-dentro">'
+      + '<h3>Giallo al villaggio! 🕵️‍♀️</h3>'
+      + '<p class="intro">Qualcuno ha fatto un dispetto e ha <b>rubato il pacco</b> di oggi dal laboratorio! Interroga i personaggi: tocca ognuno di loro <b>due volte</b>, ogni volta ti dirà qualcosa di nuovo.</p>'
+      + '<div class="sospetti"></div>'
+      + '<div class="verbale">Chi interroghi per primo? 🔎</div>'
+      + '<div class="taccuino"><h4>📒 Taccuino degli indizi <span class="nind">(0/' + totDomande + ')</span></h4><ul><li class="vuoto">Ancora nessun indizio…</li></ul></div></div>';
+    scena.appendChild(box);
+    const dentro = box.querySelector('.giallo-dentro');
+    // la scena si allunga sempre quanto il contenuto del giallo, così niente resta tagliato
+    const adatta = ()=>{ scena.style.minHeight = (dentro.offsetHeight + 46 + 40 - 44) + 'px'; };
+    try { new ResizeObserver(adatta).observe(dentro); } catch(e){}
+    const lista = box.querySelector('.sospetti'), verbale = box.querySelector('.verbale'), ul = box.querySelector('.taccuino ul'),
+          intro = box.querySelector('.intro'), nind = box.querySelector('.nind');
+    const contatori = {}; let raccolti = 0, fase = 'interroga', passo = 0;
+    function mostraVerbale(html){ verbale.innerHTML = html; verbale.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+    function prossimaDomanda(){
+      const Q = QUIZ[passo];
+      if (Q.tipo === 'chi'){
+        mostraVerbale('<b>' + Q.q + '</b><br>Tocca il colpevole qui sopra. 👆');
+        lista.querySelectorAll('.sospetto').forEach(x=>{ x.classList.add('scelta'); x.querySelector('small').textContent = 'Accusa!'; });
+        lista.scrollIntoView({behavior:'smooth', block:'center'});
+      } else {
+        verbale.innerHTML = '<b>' + Q.q + '</b><div class="opzioni">' + Q.opzioni.map((o,k)=>'<button class="opz" data-k="'+k+'">'+o+'</button>').join('') + '</div><div class="esito"></div>';
+        verbale.querySelectorAll('.opz').forEach(b=>b.onclick = ()=>{
+          const k = +b.dataset.k;
+          if (k === Q.giusta){ b.classList.add('ok'); passo++; setTimeout(passo < QUIZ.length ? prossimaDomanda : risolto, 700); }
+          else { b.classList.add('ko'); b.disabled = true; verbale.querySelector('.esito').textContent = '❌ ' + Q.aiuto; }
+        });
+        verbale.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      adatta();
+    }
+    function risolto(){
+      fase = 'fine';
+      lista.querySelectorAll('.sospetto').forEach(x=>x.classList.remove('scelta'));
+      intro.innerHTML = '<b>Caso risolto!</b> Bravissima detective 🕵️‍♀️ Il pacco è tornato al suo posto.';
+      mostraVerbale('<b>Mc Chicken:</b> Va bene, va bene… sono stato io! 🙈 Sull\'etichetta c\'era scritto "Mc…" e ho pensato che fosse per me. Dentro c\'era un McFlurry e non ho resistito… Scusa! Ecco il pacco, è tutto tuo 🎁');
+      try { localStorage.setItem('avvento-giallo-' + oggiChiave, '1'); } catch(e){}
+      coriandoli(); pioggiaSimboli(['🕵️‍♀️','🔎','🎁','💖']);
+      setTimeout(()=>{ box.classList.add('via'); document.body.classList.remove('giallo-attivo'); }, 6000);
+      setTimeout(()=>{ box.remove(); scena.style.minHeight = ''; mostraToast('Il pacco è tornato! Apri la casella di oggi 🎁'); }, 7400);
+    }
+    PERSONAGGI.forEach(p=>{
+      contatori[p.nome] = 0;
+      const c = document.createElement('button'); c.className = 'sospetto';
+      c.innerHTML = '<div class="ritratto">' + DISEGNI[p.disegno] + '</div><b>' + p.nome + '</b><small>Da interrogare (0/2)</small>';
+      c.addEventListener('click', ()=>{
+        if (fase === 'interroga'){
+          const l = DOMANDE[p.nome], k = Math.min(contatori[p.nome], l.length-1);
+          mostraVerbale('<b>' + p.nome + (contatori[p.nome] ? ' (seconda domanda)' : '') + ':</b> ' + l[k].t);
+          if (contatori[p.nome] < l.length){
+            contatori[p.nome]++; raccolti++;
+            c.querySelector('small').textContent = contatori[p.nome] < l.length ? 'Interroga ancora (' + contatori[p.nome] + '/2)' : 'Interrogato ✓';
+            if (contatori[p.nome] === l.length) c.classList.add('fatto');
+            const v = ul.querySelector('.vuoto'); if (v) v.remove();
+            const li = document.createElement('li'); li.textContent = l[k].i; ul.appendChild(li);
+            nind.textContent = '(' + raccolti + '/' + totDomande + ')';
+            if (raccolti === totDomande){
+              fase = 'pronto';
+              const bt = document.createElement('button'); bt.className = 'accusa'; bt.textContent = 'Hai tutti gli indizi: risolvi il caso! 🔎';
+              bt.onclick = ()=>{ fase = 'accusa'; bt.remove(); intro.innerHTML = '<b>Momento della verità!</b> Rispondi a 3 domande per risolvere il caso. Rileggi bene il taccuino!'; prossimaDomanda(); };
+              verbale.after(bt); adatta();
+              setTimeout(()=>{ verbale.innerHTML += '<br><br>✅ <b>Hai interrogato tutti!</b> Tocca il pulsante giallo qui sotto per risolvere il caso.'; bt.scrollIntoView({behavior:'smooth', block:'center'}); adatta(); }, 50);
+            }
+          }
+          adatta();
+        } else if (fase === 'accusa' && QUIZ[passo].tipo === 'chi'){
+          const Q = QUIZ[passo];
+          if (p.nome !== Q.giusta){
+            c.classList.remove('no'); void c.offsetWidth; c.classList.add('no');
+            mostraVerbale('<b>' + Q.q + '</b><br><b>' + p.nome + ':</b> ' + (Q.no[p.nome] || 'Non sono stato io!') + '<br><i>Riprova, detective!</i>');
+          } else {
+            lista.querySelectorAll('.sospetto').forEach(x=>{ x.classList.remove('scelta'); x.querySelector('small').textContent = x===c ? 'Sospettato n°1 🚨' : 'Innocente'; });
+            passo++; mostraVerbale('<b>Mc Chicken:</b> Io?! Ma… non avete prove! 😰'); setTimeout(prossimaDomanda, 1600);
+          }
+        }
+      });
+      lista.appendChild(c);
+    });
+    adatta();
   }
 
   // ---- neve + coriandoli ----
