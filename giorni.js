@@ -15,7 +15,7 @@ const MODALITA_PROVA = false;
 
 // Giorni con il messaggio pronto. Le caselle che non sono in questa lista restano
 // chiuse anche quando arriva il loro giorno (gli elfi ci stanno ancora lavorando).
-const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+const GIORNI_PRONTI = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
 
 // Giorni in cui "è venuta una grande nevicata": il calendario è coperto di neve
 // e bisogna spazzarla via col dito prima di poter aprire le caselle.
@@ -80,7 +80,7 @@ const GIORNI = [
   { giorno: 17, titolo: "Buono",               messaggio: "🎟️ Buono valido per: una colazione insieme ☕🥐 Data da scegliere insieme!", foto: "" },
   { giorno: 18, titolo: "Un bacio grande 💋",  messaggio: "Oggi per te c'è un bacio grande grande, tutto per te 💋💖", foto: "", effetto: "pioggia", simboli: ["💋","💖","💋"] },
   { giorno: 19, titolo: "Caso risolto! 🕵️‍♀️",  messaggio: "Brava detective! Ecco cosa c'era nel pacco rubato: 🎟️ Buono valido per: un McFlurry 🍦 (Mc Chicken giura che non lo assaggerà… forse).", foto: "", portatore: "Mc Chicken", effetto: "pioggia", simboli: ["🍦","🕵️‍♀️","💖","🔎"] },
-  { giorno: 20, titolo: "Il futuro",           messaggio: "Non so tutto quello che ci aspetta, ma so che lo voglio vivere con te.", foto: "" },
+  { giorno: 20, titolo: "Un abbraccio caldo 🤗", messaggio: "Oggi per te c'è un abbraccio caldo caldo, di quelli lunghi che scaldano il cuore 🤗💖", foto: "", effetto: "pioggia", simboli: ["🤗","💖","🔥"] },
   { giorno: 21, titolo: "Solstizio",           messaggio: "Da oggi le giornate si allungano. Più luce, più tempo insieme.", foto: "" },
   { giorno: 22, titolo: "Quasi",               messaggio: "Mancano 2 giorni alla Vigilia! Prepara il pigiama natalizio.", foto: "" },
   { giorno: 23, titolo: "Domani…",             messaggio: "Domani è la Vigilia. Stasera però un abbraccio extra-lungo te lo meriti già.", foto: "" },
